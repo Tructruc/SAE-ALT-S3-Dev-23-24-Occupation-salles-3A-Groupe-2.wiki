@@ -1,1 +1,3 @@
-Welcome to the SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2 wiki!
+Bienvenue sur la page Wiki de notre projet SAE pour le 3e semestre de BUT Informatique.
+
+Vous trouverez ici toute la documentation du projet.
