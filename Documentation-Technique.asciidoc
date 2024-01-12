@@ -6,8 +6,8 @@
 
 Prérequis::
 
-Installation de Docker sur votre ordinateur si vous êtes sous Windows
-Aucun prérequis pour les appareils LINUX
+Installation de Docker sur votre ordinateur 
+
 === Clonage du référentiel
 Pour commencer, clonez le référentiel du projet depuis le dépôt Git en utilisant la commande suivante :
 [source, bash]
