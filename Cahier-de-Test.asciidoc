@@ -1,0 +1,54 @@
+= SAE Alternant Dev Occupation salles - Cahier de test
+Date: 09-01-2024
+:doctype: book
+:toc: left
+:toc-title: Table des matières
+
+Sur cette page de Wiki, vous retrouverez tous les test du projet.
+
+---
+
+= BackEnd
+
+**Adresse de l'API en local : localhost:8000**
+
+== Test de récupération des données
+
+- Protocole de test :
+On envoie une requête HTTP de type GET à l'API du Back pour obtenir
+
+- Requête à envoyer :
+
+- Retour Attendu :
+
+== Test de récupération des capteurs
+
+- Protocole de test :
+On envoie une requête HTTP de type GET à l'API du Back pour obtenir
+
+- Requête à envoyer :
+
+
+[source,curl]
+----
+http://localhost:8000/Data
+----
+
+- Retour Attendu :
+
+- Résultat :
+OK 🥇 
+
+== Test de récupération d'un capteur en particulier.
+
+- Requête à envoyer :
+
+http://localhost:8000/Data/<deveui>/
+
+exemple :
+
++http://localhost:8000/Data/24e124128c017317/+
+
+== Test de récupération des capteurs
+
+= FrontEnd
