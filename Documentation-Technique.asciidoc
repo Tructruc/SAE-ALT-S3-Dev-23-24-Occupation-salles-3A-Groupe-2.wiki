@@ -90,7 +90,13 @@ Aucune configuration spécifique n'est nécessaire pour le back
 
 **Dockerfile :**
 
-TODO
+Le Dockerfile pour le backend Django/Python effectue les opérations suivantes :
+
+1. Démarre à partir d'une image Python sur Debian Bullseye.
+2. Configure le fuseau horaire pour correspondre à 'Europe/Paris'.
+3. Définit le répertoire de travail et copie les fichiers nécessaires du projet dans le conteneur.
+4. Installe les dépendances Python à partir du fichier requirements.txt.
+5. Exécute les commandes Django pour les migrations de base de données et lance le serveur de développement.
 
 **Modèles :**
 
