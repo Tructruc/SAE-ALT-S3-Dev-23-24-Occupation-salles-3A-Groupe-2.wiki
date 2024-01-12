@@ -1,0 +1,11 @@
+= Documentation Technique
+:toc:
+:toc-title: Sommaire
+
+== 1. Déploiement du projet en local
+
+Prérequis::
+- Installation de Docker sur votre ordinateur si vous êtes sous Windows
+- Aucun prérequis pour les appareils LINUX
+
+=== a) Utilisation du docker
