@@ -7,7 +7,7 @@
 Prérequis:
 Avoir installé Docker sur votre ordinateur 
 
-=== Clonage du référentiel
+=== Clonage du repo GitHub
 Pour commencer, clonez le référentiel du projet depuis le dépôt Git en utilisant la commande suivante :
 
 [source, bash]
@@ -15,30 +15,68 @@ Pour commencer, clonez le référentiel du projet depuis le dépôt Git en utili
 git clone https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2.git
 ----
 
-=== Construction des conteneurs Docker
-Déplacez vous dans le répertoire _deploiement_ à l'aide de la commande 
+=== Construction du Docker Compose
+Déplacez-vous dans le répertoire _deploiement_ à l'aide de la commande 
+
 [source, bash] 
 ---- 
 cd deploiement 
 ----
-Utilisez Docker Compose pour construire les conteneurs nécessaires en utilisant le fichier docker-compose.yml. 
+
+Utilisez ensuite Docker Compose pour construire les conteneurs nécessaires en utilisant le fichier `docker-compose.yml`. 
+
 [source, bash] 
 ---- 
 docker compose up --build -d
 ----
 
-TODO
+Si nécessaire, vous pouvez utiliser le fichier .env situer dans `deploiement` pour modifier les variables d'environnement utilisé par le BackEnd et l'API.
 
-== Structure de l'architecture
+[source, bash] 
+---- 
+$ ./deploiement : ls
+├── .env
+├── docker-compose.yml
+└── my_postgresql.conf
+----
 
-=== TimescaleDB - Base de données spécialisée
-Le conteneur dédié à TimescaleDB constitue la base de données spécialisée dans le traitement des séries temporelles. Il est isolé au sein du réseau Docker, fournissant la fondation pour la collecte et l'analyse des données des capteurs.
-Voici un diagramme de classe de la BD :
+== Architecture
+
+image::https://i.imgur.com/eXL32Ly.png["Schéma Architecture", link="https://www.docker.com/", width=1000]
+
+L'architecture repose sur trois conteneurs principaux, chacun avec son propre volume persistant, et un conteneur supplémentaire dédié au développement. De plus, elle s'appuie sur un réseau privé interne Docker, nommé `private-network`, qui permet la communication entre les conteneurs.
+
+Le réseau, nommé `private-network`, est configuré avec une plage d'adresses IP de 172.69.69.0/24. De plus, l'adresse IP de chaque conteneur est spécifiquement définie dans le fichier `docker-compose.yml`, garantissant une attribution d'adresses IP cohérente et prévisible pour faciliter la communication entre les conteneurs.
+
+=== Conteneur TimescaleDB - Base de données pour séries temporelles ===
+
+Ce conteneur est dédié à TimescaleDB, une base de données optimisée pour le traitement des séries temporelles. Il opère au sein du réseau Docker privé, formant ainsi le socle pour la collecte et l'analyse des données issues des capteurs.
+
+**IP :** `172.69.69.3`
+
+**Volumes :** 
+
+- `./database:/var/lib/postgresql/data` : Ce volume assure la persistance des données de la base.
+
+- `./my_postgresql.conf:/var/lib/postgresql/data/postgresql.conf` : Ce volume permet l'intégration persistante des configurations dans la base de données.
+
+Voici le diagramme de classe de la BD crée par l'ORM de Django:
  
 image::https://www.plantuml.com/plantuml/png/RT5VQy8m403mztwAetlPO8BRYr14P8p2aC50t-LCJWrS4hbSkediky_LojfXtkwNXFjpywGecZqNXZ4bM598KU1KmFbOQYYx2fOgBknW11-Bgpj30JrTxrgM6Fq0DjcnFGS3t7ACKi5RKDgHNDwXAicHgI6keEQ8sZfzdJaW7-8dIOfP35Nm4YCJXkAxw4f-HKMOJk5-zGXtTJsPZCSFi7AUaa6czsY9OJRhMdAsJVtNYv8_aA1ceNxgVVREEZts3Oswvf-P-DmFjOcc7plcx5t0O6Z0OIieP6_P6eDTDowv3G_-78HIwbLvSq7rejlWxtYwNPPF9On6yGGbCgyjAfQNcLMmnrJCATZi-GS0[]
 
 === Django - Back-end de l'application
+
 Le conteneur Django représente le back-end de l'application. Construit à l'aide d'un Dockerfile spécifique, il crée l'environnement nécessaire pour exécuter l'API de l'application.
+
+**IP :** `172.69.69.3`
+
+**Volumes :** 
+
+- `../backend/API:/API` : Ce volume permet de rendre le code du back modifiable à la volée dans le conteneur ce qui facilement le développement, attention, il ne doit pas être utilisé pour en production.
+
+**Model :**
+
+**Endpoint :**
 
 === Nginx/VueJS - Interface utilisateur
 Le conteneur Nginx/VueJS agit en tant que serveur web et proxy inverse. Nginx dirige les requêtes utilisateur vers l'application front-end développée avec VueJS. Le Dockerfile associé compile et sert l'interface utilisateur.
