@@ -1,1 +1,24 @@
-TODO
+:toc:
+:toc-title: Sommaire
+
+== Backlogs de sprint
+
+* https://github.com/users/Tructruc/projects/3[Sprint 1]
+
+== Retour d’expérience Sprint 1
+
+* Raphael s'est concentré sur les illustrations des bâtiments
+* Thomas a eu des problèmes dû à la responsivité de VueJS et plus généralement cela lui a pris du temps pour découvrir VueJS qu’il n’avait jamais utilisé
+* Enzo a configuré le déploiement avec Docker, il a également écrit l’API qui se connecte à la base de données et aux capteurs. En dehors de quelques problèmes mineurs, cela, c'est bien passée.
+* Émilien a créé la page de détail des salles avec le graphique. Le seul problème rencontré était le graphique qui s’agrandissait infiniment verticalement, ce problème a été réglé en ne le mettant pas dans une `div`
+* Melissa a corrigé le problème de responsivité de Thomas
+
+Nous n’avons pas pu produire un prototype fonctionnel, mais voici les différentes interfaces et leur état d’avancement : 
+
+* Interface de détail des salles
+
+image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/46050049/a149553d-ce61-4433-b5a2-4764fd4830be[]
+
+* Carte interactive : Vidéo de démonstration : https://www.youtube.com/shorts/8zw30NFG4O8[]
+
+image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/46050049/f68ba6ac-4aad-4c72-bb33-cf3325243a6f[]
