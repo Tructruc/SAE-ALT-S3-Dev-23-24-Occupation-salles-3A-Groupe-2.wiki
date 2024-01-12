@@ -54,34 +54,130 @@ Ce conteneur est dédié à TimescaleDB, une base de données optimisée pour le
 
 **IP :** `172.69.69.3`
 
+**NAT/Port Forwarding dans Docker :** Non configuré. La base de données est conçue pour rester inaccessible depuis l'extérieur du réseau Docker Compose, assurant ainsi une sécurité accrue.
+
 **Volumes :** 
 
 - `./database:/var/lib/postgresql/data` : Ce volume assure la persistance des données de la base.
 
 - `./my_postgresql.conf:/var/lib/postgresql/data/postgresql.conf` : Ce volume permet l'intégration persistante des configurations dans la base de données.
 
+**Configuration :** Le conteneur de la base de données utilise le fichier postgresql.conf, mentionné précédemment, afin de mettre en place des configurations spécifiques pour la base de données.
+
+**Dockerfile :** Aucun Dockerfile n'est nécessaire pour la base de données, car nous utilisons l'image TimescaleDB standard.
+
 Voici le diagramme de classe de la BD crée par l'ORM de Django:
  
 image::https://www.plantuml.com/plantuml/png/RT5VQy8m403mztwAetlPO8BRYr14P8p2aC50t-LCJWrS4hbSkediky_LojfXtkwNXFjpywGecZqNXZ4bM598KU1KmFbOQYYx2fOgBknW11-Bgpj30JrTxrgM6Fq0DjcnFGS3t7ACKi5RKDgHNDwXAicHgI6keEQ8sZfzdJaW7-8dIOfP35Nm4YCJXkAxw4f-HKMOJk5-zGXtTJsPZCSFi7AUaa6czsY9OJRhMdAsJVtNYv8_aA1ceNxgVVREEZts3Oswvf-P-DmFjOcc7plcx5t0O6Z0OIieP6_P6eDTDowv3G_-78HIwbLvSq7rejlWxtYwNPPF9On6yGGbCgyjAfQNcLMmnrJCATZi-GS0[]
 
-=== Django - Back-end de l'application
+=== Django - Back-end de l'application ===
 
-Le conteneur Django représente le back-end de l'application. Construit à l'aide d'un Dockerfile spécifique, il crée l'environnement nécessaire pour exécuter l'API de l'application.
+Le conteneur Django sert de back-end pour l'application. Conçu à partir d'un Dockerfile spécifique, il établit l'environnement nécessaire à l'exécution de l'API REST de l'application.
 
 **IP :** `172.69.69.3`
 
+**NAT/Port Forwarding dans Docker :** `8000:8000`
+
+Le port 8000 est configuré pour le forwarding, car il correspond au port de l'API qui doit être accessible via `localhost:8000`.
+
 **Volumes :** 
 
-- `../backend/API:/API` : Ce volume permet de rendre le code du back modifiable à la volée dans le conteneur ce qui facilement le développement, attention, il ne doit pas être utilisé pour en production.
+- `../backend/API:/API` : Ce volume synchronise le code du back-end avec le conteneur, facilitant ainsi les modifications en temps réel lors du développement. À noter que ce volume n'est pas recommandé en environnement de production.
 
-**Model :**
+**Configuration :**
 
-**Endpoint :**
+Aucune configuration spécifique n'est nécessaire pour le back
 
-=== Nginx/VueJS - Interface utilisateur
-Le conteneur Nginx/VueJS agit en tant que serveur web et proxy inverse. Nginx dirige les requêtes utilisateur vers l'application front-end développée avec VueJS. Le Dockerfile associé compile et sert l'interface utilisateur.
+**Dockerfile :**
 
-=== Adminer - Interface web pour la gestion de la base de données
+TODO
+
+**Modèles :**
+
+- Modèle `Sensor`, représentant un capteur AM107 :
+
+[source,python] 
+---- 
+class Sensor(models.Model) :
+   deveui = models.CharField(max_length=100, primary_key=True)
+   devicename = models.CharField(max_length=100, blank=True, null=True)
+   room = models.CharField(max_length=100, blank=True, null=True)
+   building = models.CharField(max_length=20, blank=True, null=True)
+   floor = models.IntegerField(null=True)
+   batterylevel = models.FloatField( null=True)
+   externalpowersource = models.BooleanField(null=True)
+----
+
+- Model `Data`, correspondant aux séries temporelles de données collectées par les capteurs :
+
+[source,python] 
+---- 
+class Data(TimescaleModel):
+    temperature = models.FloatField(default=0.0)
+    humidity = models.FloatField(default=0.0)
+    activity = models.FloatField(default=0.0)
+    co2 = models.FloatField(default=0.0)
+    tvoc = models.FloatField(default=0.0)
+    illuminance = models.FloatField(default=0.0)
+    infrared = models.FloatField(default=0.0)
+    infrared_and_visible = models.FloatField(default=0.0)
+    pressure = models.FloatField(default=0.0)
+
+    sensor = models.ForeignKey('Sensor', on_delete=models.CASCADE, related_name='all_data')
+----
+
+**Endpoints de l'API :**
+
+1. **Récupération des données (`Data`)** 
+   - Endpoint : `GET /Data`
+   - Fonction : Récupère les données enregistrées des capteurs.
+   - Exemple de retour : Liste d'objets `Data` avec des attributs comme `temperature`, `humidity`, etc.
+
+2. **Récupération des données triées par date**
+   - Endpoint : `GET /Data?from=<date>&to=<date>`
+   - Fonction : Récupère les données dans une plage de dates spécifique.
+   - Formats de date supportés : `%Y-%m-%dT%H:%M:%S.%f %z` et `%Y-%m-%dT%H:%M:%S.%f`
+
+3. **Récupération de tous les capteurs (`Sensor`)** 
+   - Endpoint : `GET /Sensor`
+   - Fonction : Récupère une liste de tous les capteurs avec leurs données associées.
+
+4. **Récupération d'un capteur spécifique**
+   - Endpoint : `GET /Sensor/<deveui>`
+   - Fonction : Récupère les informations d'un capteur spécifique par son `deveui`.
+
+5. **Récupération avec profondeur spécifique (`depth`)** 
+   - Endpoint : `GET /<endpoint>?depth=<x>`
+   - Fonction : Permet de récupérer des informations détaillées pour les objets liés, en spécifiant la profondeur.
+
+Ces endpoints fournissent une interface robuste pour interagir avec l'API, permettant une récupération efficace et précise des données des capteurs.
+
+=== Nginx/VueJS - Interface utilisateur ===
+
+Le conteneur Nginx/VueJS fonctionne à la fois comme serveur web et proxy inverse. Ce conteneur est responsable de la gestion des requêtes utilisateur et de leur redirection vers l'application front-end, qui est développée en utilisant Vue.js. Le processus de construction est géré par un Dockerfile spécifique, qui compile et déploie l'interface utilisateur Vue.js.
+
+**IP du conteneur :** `172.69.69.4`
+
+**NAT/Port Forwarding dans Docker :** `8080:80`
+
+Le port 8080 est mappé sur le port 80 du conteneur, permettant ainsi d'accéder à l'interface utilisateur via `localhost:8080`.
+
+**Volumes :**
+- Aucun volume spécifique n'est requis pour ce conteneur, car l'interface utilisateur est entièrement compilée et servie par Nginx.
+
+**Configuration :**
+Le conteneur utilise une configuration Nginx personnalisée pour optimiser la livraison des ressources front-end et pour gérer les requêtes au back-end de manière efficace.
+
+**Dockerfile :**
+Le Dockerfile pour ce conteneur effectue les opérations suivantes :
+1. Utilise une image Node.js pour compiler l'application Vue.js à partir des sources.
+2. Copie les fichiers compilés dans un conteneur Nginx pour les servir.
+3. Applique une configuration Nginx personnalisée pour une meilleure performance et sécurité.
+
+Ce conteneur joue un rôle crucial dans la présentation de l'interface utilisateur et la navigation fluide de l'application.
+
+=== Adminer - Interface web pour la gestion de la base de données lors du dévellopement
+
 Le conteneur Adminer fournit une interface web intuitive pour la gestion de la base de données, simplifiant les phases de développement et de débogage.
 
 === Réseau privé Docker
