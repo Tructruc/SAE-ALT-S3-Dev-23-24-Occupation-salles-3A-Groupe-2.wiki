@@ -369,21 +369,69 @@ Nous envoyons une requête HTTP de type GET à l'API du serveur backend pour obt
 [source, curl]
 ----
 http://localhost:8000/<endpoint with depth>?depth=<x>
-
 ----
 
 - Exemple :
 
 [source, curl]
 ----
-http://localhost:8000/Sensor?depth=1
+http://localhost:8000/Sensor?depth=<x>
 ----
 
 - Retour Attendu :
 
-L’option depth permet de changer la profondeur d’affichage du résultat, donc le résultat avec depth doit afficher les objets avec lesquels il est en relation et non la clé étrangère qui les identifie.
+L'option "depth" dans l'URL permet de modifier la profondeur d'affichage des résultats. Ainsi, lorsque cette option est utilisée, le résultat affiché devrait inclure les objets associés dans leur intégralité, plutôt que de se limiter à afficher uniquement les clés étrangères qui les identifient.
 
-- Résultat avec depth:
+Par exemple le champs "all_data" dans Sensor.
+
+**Exemple avec depth :**
+
+[source,json]
+----
+{
+    "id": <id>,
+    "attribut1": <attribut1>,
+    "attribut2": <attribut2>,
+    "attribut3": <attribut3>,
+    "all_data": [
+        {
+          id_depth_obj : <id_depth_obj1>,
+          attrb_depth_obj : <attrb_depth_obj1>
+        },
+        {
+          id_depth_obj : <id_depth_obj2>,
+          attrb_depth_obj : <attrb_depth_obj2>
+        },
+        (...)
+    ]
+} 
+----
+
+**Exemple sans depth :**
+
+[source,json]
+----
+{
+    "id": <id>,
+    "attribut1": <attribut1>,
+    "attribut2": <attribut2>,
+    "attribut3": <attribut3>,
+    "all_data": [
+        <id_depth_obj1>,
+        <id_depth_obj2>,
+        (...)
+    ]
+} 
+----
+
+- Résultat :
+
+**Résultat avec depth :**
+
+[source,curl]
+----
+http://localhost:8000/Sensor?depth=1
+----
 
 [source,json]
 ----
@@ -413,7 +461,12 @@ L’option depth permet de changer la profondeur d’affichage du résultat, don
 }
 ----
 
-- Résultat avec depth:
+**Résultat sans depth :**
+
+[source,curl]
+----
+http://localhost:8000/Sensor
+----
 
 [source,json]
 ----
@@ -430,6 +483,8 @@ L’option depth permet de changer la profondeur d’affichage du résultat, don
     ]
 }
 ----
+
+On observe donc que cela fonctionne.
 
 OK 12-01-2024 🥇 
 
