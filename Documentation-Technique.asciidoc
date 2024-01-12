@@ -74,7 +74,7 @@ image::https://www.plantuml.com/plantuml/png/RT5VQy8m403mztwAetlPO8BRYr14P8p2aC5
 
 === Django - Back-end de l'application ===
 
-Le conteneur Django sert de back-end pour l'application. Conçu à partir d'un Dockerfile spécifique, il établit l'environnement nécessaire à l'exécution de l'API REST de l'application.
+Le conteneur Django agit en tant que back-end pour l'application. Créé à partir d'un Dockerfile spécifique, il configure l'environnement nécessaire pour exécuter l'API REST de l'application. Des processus sont lancés au sein du projet Django afin d'écouter le broker MQTT. Ces processus permettent ensuite de créer en base de données les objets correspondant aux données reçues.
 
 **IP :** `172.69.69.3`
 
