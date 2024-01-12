@@ -9,11 +9,11 @@ Sur cette page de Wiki, vous retrouverez tous les test du projet.
 
 ---
 
-= BackEnd
+== BackEnd
 
 **Adresse de l'API en local : localhost:8000**
 
-== Test de récupération des données
+=== Test de récupération des données
 
 - Protocole de test :
 Nous envoyons une requête HTTP de type GET à l'API du serveur backend pour obtenir la réponse. Cela peut être réalisé à l'aide de n'importe quel outil adapté à la gestion des requêtes HTTP.
@@ -30,7 +30,7 @@ http://localhost:8000/Data
 - Résultat :
 OK 🥇 
 
-== Test de récupération des capteurs
+=== Test de récupération des capteurs
 
 - Protocole de test :
 Nous envoyons une requête HTTP de type GET à l'API du serveur backend pour obtenir la réponse. Cela peut être réalisé à l'aide de n'importe quel outil adapté à la gestion des requêtes HTTP.
@@ -44,10 +44,81 @@ http://localhost:8000/Sensor
 
 - Retour Attendu :
 
+[source,json]
+----
+[
+   {
+      "deveui": <deveui>,
+      "devicename": <devicename>,
+      "room": <room>,
+      "building": <building>,
+      "floor": <floor>,
+      "batterylevel": <batterylevel>,
+      "externalpowersource": <externalpowersource>,
+      "all_data": [
+            <id_data>,
+            <id_data>,
+      ] 
+   },
+   {
+      "deveui": <deveui>,
+      "devicename": <devicename>,
+      "room": <room>,
+      "building": <building>,
+      "floor": <floor>,
+      "batterylevel": <batterylevel>,
+      "externalpowersource": <externalpowersource>,
+      "all_data": [
+            <id_data>,
+            <id_data>,
+      ] 
+   }
+]
+----
+
 - Résultat :
+
+[source,json]
+----
+[
+    {
+        "deveui": "24e124128c017317",
+        "devicename": "AM107-36",
+        "room": "E106",
+        "building": "E",
+        "floor": 1,
+        "batterylevel": 6.69,
+        "externalpowersource": false,
+        "all_data": [
+            13,
+            58,
+            89,
+            133,
+            170,
+            1128
+        ]
+    },
+    {
+        "deveui": "24e124128c012062",
+        "devicename": "AM107-15",
+        "room": "B108",
+        "building": "B",
+        "floor": 1,
+        "batterylevel": 79.92,
+        "externalpowersource": false,
+        "all_data": [
+            4,
+            42,
+            64,
+            72
+        ]
+    }
+]
+----
+
 OK 🥇 
 
-== Test de récupération d'un capteur en particulier.
+=== Test de récupération d'un capteur en particulier.
 
 - Protocole de test :
 Nous envoyons une requête HTTP de type GET à l'API du serveur backend pour obtenir la réponse. Cela peut être réalisé à l'aide de n'importe quel outil adapté à la gestion des requêtes HTTP.
@@ -71,7 +142,7 @@ http://localhost:8000/Sensor/24e124128c017317
 - Résultat :
 OK 🥇 
 
-== Test de récupération des données
+=== Test de récupération des données
 
 - Protocole de test :
 Nous envoyons une requête HTTP de type GET à l'API du serveur backend pour obtenir la réponse. Cela peut être réalisé à l'aide de n'importe quel outil adapté à la gestion des requêtes HTTP.
@@ -85,7 +156,16 @@ http://localhost:8000/Sensor/<deveui>/
 
 - Retour Attendu :
 
+[source,json]
+----
+----
+
 - Résultat :
+
+[source,json]
+----
+
+----
 OK 🥇 
 
-= FrontEnd
+== FrontEnd
