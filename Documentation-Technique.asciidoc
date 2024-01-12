@@ -5,7 +5,51 @@
 == 1. Déploiement du projet en local
 
 Prérequis::
-- Installation de Docker sur votre ordinateur si vous êtes sous Windows
-- Aucun prérequis pour les appareils LINUX
 
-=== a) Utilisation du docker
+Installation de Docker sur votre ordinateur si vous êtes sous Windows
+Aucun prérequis pour les appareils LINUX
+=== 1.1. Clonage du référentiel
+Pour commencer, clonez le référentiel du projet depuis le dépôt Git en utilisant la commande suivante :
+[source, bash]
+----
+git clone https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2.git
+----
+
+=== 1.2. Construction des conteneurs Docker
+Déplacez vous dans le répertoire _deploiement_ à l'aide de la commande 
+[source, bash] 
+---- 
+cd deploiement 
+----
+Utilisez Docker Compose pour construire les conteneurs nécessaires en utilisant le fichier docker-compose.yml fourni. 
+[source, bash] 
+---- 
+docker-compose build 
+----
+=== 1.3. Démarrage des conteneurs
+Une fois les conteneurs construits, démarrez l'application en utilisant la commande suivante :
+[source, bash] 
+---- 
+docker-compose up -d
+----
+TODO a completer
+
+== 2. Structure de l'architecture
+
+=== 2.1. TimescaleDB - Base de données spécialisée
+Le conteneur dédié à TimescaleDB constitue la base de données spécialisée dans le traitement des séries temporelles. Il est isolé au sein du réseau Docker, fournissant la fondation pour la collecte et l'analyse des données des capteurs.
+
+=== 2.2. Django - Back-end de l'application
+Le conteneur Django représente le back-end de l'application. Construit à l'aide d'un Dockerfile spécifique, il crée l'environnement nécessaire pour exécuter l'API de l'application.
+
+=== 2.3. Nginx/VueJS - Interface utilisateur
+Le conteneur Nginx/VueJS agit en tant que serveur web et proxy inverse. Nginx dirige les requêtes utilisateur vers l'application front-end développée avec VueJS. Le Dockerfile associé compile et sert l'interface utilisateur.
+
+=== 2.4. Adminer - Interface web pour la gestion de la base de données
+Le conteneur Adminer fournit une interface web intuitive pour la gestion de la base de données, simplifiant les phases de développement et de débogage.
+
+=== 2.5. Réseau privé Docker
+Tous les éléments interagissent au sein d'un réseau privé Docker sécurisé et isolé, assurant une communication fluide et protégée entre les conteneurs.
+
+== 3. Conclusion
+En résumé, cette documentation fournit les étapes nécessaires pour déployer le projet en local et présente la structure de l'architecture mise en place. Cette approche basée sur des conteneurs Docker offre une gestion efficace et cohérente des services, simplifiant le processus de développement, de tests et de déploiement. L'architecture réfléchie assure une application performante et fiable, conforme aux pratiques de développement modernes.
