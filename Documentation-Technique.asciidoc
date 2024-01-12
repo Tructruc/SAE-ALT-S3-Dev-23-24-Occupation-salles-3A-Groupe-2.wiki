@@ -56,6 +56,7 @@ Tous les éléments interagissent au sein d'un réseau privé Docker sécurisé 
 
 == Cas d'utilisations
 
+image::http://www.plantuml.com/plantuml/png/VL9BRXGn4DttAKgpoOPiE00AP12mY92YY7sDNJDZKLqshh84GXo0eyo6Iyp5i7jmCA5XrwxtUNRrkr73R6NcYMblO15oE1mDVCZaB4IP9dGMCxmMfN0G50FKuVGBFd-tuaD7BzyTsxmXRLQ2rHHUeOMPn3QDEI8TwAexcdUL_qxsCSyL-rHeqLpcuxWhxabJ5CKT4znX42D1SHVLW0tGD2Lq7_50y38b3WxRRU3hL9GSAi7cjceA6sNWgsFG6jC2mLz5vqgwq3qfA3AJBacFahUF_5K_11_QdS8kSB3p2T1P8MRwf-5su0-U7u8MvA2KuP0n7LkY0XbOUosMpzKGTZ7xnUqt-u74joNegXK96Cr98PzFnC2auAD8FMZpItMiLDNFWCiS96fxGqkzVV_yIT2sweZqeTdT4_4Vwn0y_x1CIu33nTj_qNsKfNv2hH8Gop8_d_OOcDkbmI_yP5HoNrFtsZxLJz-ceR_NrozMVrAlRIUiBNsji8s_kjQ_cpfGLnUptjAc-k_pRcfacVad[]
 
 == Conclusion
 En résumé, cette documentation fournit les étapes nécessaires pour déployer le projet en local et présente la structure de l'architecture mise en place. Cette approche basée sur des conteneurs Docker offre une gestion efficace et cohérente des services, simplifiant le processus de développement, de tests et de déploiement. L'architecture réfléchie assure une application performante et fiable, conforme aux pratiques de développement modernes.
