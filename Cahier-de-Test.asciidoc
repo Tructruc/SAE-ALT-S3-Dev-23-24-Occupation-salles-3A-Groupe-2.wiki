@@ -107,19 +107,101 @@ http://localhost:8000/Data?from=<%Y-%m-%dT%H:%M:%S.%f>
 
 http://localhost:8000/Data?to=<%Y-%m-%dT%H:%M:%S.%f>
 
-http://localhost:8000/Data?to=<%Y-%m-%dT%H:%M:%S.%f>&to=<%Y-%m-%dT%H:%M:%S.%f>
+http://localhost:8000/Data?from=<%Y-%m-%dT%H:%M:%S.%f>&to=<%Y-%m-%dT%H:%M:%S.%f>
 ----
 
 - Retour Attendu :
 
 [source,json]
 ----
+[
+    {
+        "id": <id>,
+        "time": <from_date>,
+        "temperature": <temperature>,
+        "humidity": <humidity>,
+        "activity": <activity>,
+        "co2": <co2>,
+        "tvoc": <tvoc>,
+        "illuminance": <illuminance>,
+        "infrared": <infrared>,
+        "infrared_and_visible": <infrared_and_visible>,
+        "pressure": <pressure>,
+        "sensor": <sensor>
+    },
+    (...),
+    {
+        "id": <id>,
+        "time": <to_date>,
+        "temperature": <temperature>,
+        "humidity": <humidity>,
+        "activity": <activity>,
+        "co2": <co2>,
+        "tvoc": <tvoc>,
+        "illuminance": <illuminance>,
+        "infrared": <infrared>,
+        "infrared_and_visible": <infrared_and_visible>,
+        "pressure": <pressure>,
+        "sensor": <sensor>
+    }
+]
+----
+
+- Requête envoyée :
+
+[source,json]
+----
+http://localhost:8000/Data/?from=2024-01-10T15:50:55.263118&to=2024-01-10T16:02:22.353155
 ----
 
 - Résultat :
 
 [source,json]
 ----
+[
+    {
+        "id": 2,
+        "time": "2024-01-10T15:50:55.263118",
+        "temperature": 22.0,
+        "humidity": 37.0,
+        "activity": 102.0,
+        "co2": 1551.0,
+        "tvoc": 273.0,
+        "illuminance": 40.0,
+        "infrared": 6.0,
+        "infrared_and_visible": 31.0,
+        "pressure": 993.8,
+        "sensor": "24e124128c014516"
+    },
+    {
+        "id": 3,
+        "time": "2024-01-10T15:58:52.638009",
+        "temperature": 20.4,
+        "humidity": 35.5,
+        "activity": 309.0,
+        "co2": 1241.0,
+        "tvoc": 1035.0,
+        "illuminance": 91.0,
+        "infrared": 13.0,
+        "infrared_and_visible": 69.0,
+        "pressure": 992.9,
+        "sensor": "24e124128c010640"
+    },
+    {
+        "id": 4,
+        "time": "2024-01-10T16:02:22.353155",
+        "temperature": 19.9,
+        "humidity": 33.0,
+        "activity": 0.0,
+        "co2": 1078.0,
+        "tvoc": 91.0,
+        "illuminance": 1.0,
+        "infrared": 2.0,
+        "infrared_and_visible": 4.0,
+        "pressure": 993.4,
+        "sensor": "24e124128c012062"
+    }
+]
 ----
 
 === Test de récupération des capteurs
