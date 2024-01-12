@@ -368,20 +368,67 @@ Nous envoyons une requête HTTP de type GET à l'API du serveur backend pour obt
 
 [source, curl]
 ----
-http://localhost:8000/<endpoint with ddepth>?depth=<x>
-http://
+http://localhost:8000/<endpoint with depth>?depth=<x>
+
+----
+
+- Exemple :
+
+[source, curl]
+----
+http://localhost:8000/Sensor?depth=1
 ----
 
 - Retour Attendu :
 
-[source,json]
-----
-----
+L’option depth permet de changer la profondeur d’affichage du résultat, donc le résultat avec depth doit afficher les objets avec lesquels il est en relation et non la clé étrangère qui les identifie.
 
-- Résultat :
+- Résultat avec depth:
 
 [source,json]
 ----
+{
+    "deveui": "24e124128c016549",
+    "devicename": "AM107-42",
+    "room": "E210",
+    "building": "E",
+    "floor": 2,
+    "batterylevel": 14.96,
+    "externalpowersource": false,
+    "all_data": [
+        {
+            "id": 29,
+            "time": "2024-01-10T16:09:45.683703+01:00",
+            "temperature": 6.8,
+            "humidity": 66.5,
+            "activity": 0.0,
+            "co2": 553.0,
+            "tvoc": 1214.0,
+            "illuminance": 40.0,
+            "infrared": 14.0,
+            "infrared_and_visible": 46.0,
+            "pressure": 993.1
+        }
+   ]
+}
+----
+
+- Résultat avec depth:
+
+[source,json]
+----
+{
+    "deveui": "24e124128c016549",
+    "devicename": "AM107-42",
+    "room": "E210",
+    "building": "E",
+    "floor": 2,
+    "batterylevel": 14.96,
+    "externalpowersource": false,
+    "all_data": [
+        29
+    ]
+}
 ----
 
 OK 12-01-2024 🥇 
