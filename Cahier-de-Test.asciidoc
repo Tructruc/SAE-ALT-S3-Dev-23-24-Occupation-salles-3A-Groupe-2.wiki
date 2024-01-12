@@ -82,7 +82,7 @@ http://localhost:8000/Data
 ]
 ----
 
-OK 🥇 
+OK 12-01-2024 🥇 
 
 === Test de récupération des données trié par date
 
@@ -208,7 +208,7 @@ http://localhost:8000/Sensor
 ]
 ----
 
-OK 🥇 
+OK 12-01-2024 🥇 
 
 === Test de récupération d'un capteur en particulier.
 
@@ -272,7 +272,7 @@ http://localhost:8000/Sensor/24e124128c017317
 ]        
 ----
 
-OK 🥇 
+OK 12-01-2024 🥇 
 
 === Test de récupération des données
 
@@ -298,6 +298,6 @@ http://localhost:8000/Sensor/<deveui>/
 ----
 ----
 
-OK 🥇 
+OK 12-01-2024 🥇 
 
 == FrontEnd
