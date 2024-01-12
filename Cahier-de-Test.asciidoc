@@ -43,7 +43,8 @@ http://localhost:8000/Data
         "infrared_and_visible": <infrared_and_visible>,
         "pressure": <pressure>,
         "sensor": <sensor>
-    }
+    },
+    (...)
 ]
 ----
 
@@ -85,7 +86,7 @@ http://localhost:8000/Data
 
 OK 12-01-2024 🥇 
 
-=== Test de récupération des données trié par date
+=== Test de récupération des données trié par date (from=x&to=x)
 
 - Protocole de test :
 Nous envoyons une requête HTTP de type GET à l'API du serveur backend pour obtenir la réponse. Cela peut être réalisé à l'aide de n'importe quel outil adapté à la gestion des requêtes HTTP.
@@ -149,7 +150,7 @@ http://localhost:8000/Data?from=<%Y-%m-%dT%H:%M:%S.%f>&to=<%Y-%m-%dT%H:%M:%S.%f>
 
 - Requête envoyée :
 
-[source,json]
+[source,curl]
 ----
 http://localhost:8000/Data/?from=2024-01-10T15:50:55.263118&to=2024-01-10T16:02:22.353155
 ----
@@ -247,7 +248,8 @@ http://localhost:8000/Sensor
             <id_data>,
             <id_data>,
       ] 
-   }
+   },
+   (...)
 ]
 ----
 
@@ -357,7 +359,7 @@ http://localhost:8000/Sensor/24e124128c017317
 
 OK 12-01-2024 🥇 
 
-=== Test de récupération des données
+=== Test de récupération en profondeur (depth=x)
 
 - Protocole de test :
 Nous envoyons une requête HTTP de type GET à l'API du serveur backend pour obtenir la réponse. Cela peut être réalisé à l'aide de n'importe quel outil adapté à la gestion des requêtes HTTP.
@@ -366,7 +368,8 @@ Nous envoyons une requête HTTP de type GET à l'API du serveur backend pour obt
 
 [source, curl]
 ----
-http://localhost:8000/Sensor/<deveui>/
+http://localhost:8000/<endpoint with ddepth>?depth=<x>
+http://
 ----
 
 - Retour Attendu :
@@ -382,5 +385,7 @@ http://localhost:8000/Sensor/<deveui>/
 ----
 
 OK 12-01-2024 🥇 
+
+
 
 == FrontEnd
