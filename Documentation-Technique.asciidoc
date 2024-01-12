@@ -172,10 +172,12 @@ Le port 8080 est mappé sur le port 80 du conteneur, permettant ainsi d'accéder
 - Aucun volume spécifique n'est requis pour ce conteneur, car l'interface utilisateur est entièrement compilée et servie par Nginx.
 
 **Configuration :**
-Le conteneur utilise une configuration Nginx personnalisée pour optimiser la livraison des ressources front-end et pour gérer les requêtes au back-end de manière efficace.
+Le conteneur utilise une configuration Nginx personnalisée pour optimiser la livraison des ressources front-end et pour gérer les requêtes au back-end de manière efficace avec le fichier `nginx.conf`
 
 **Dockerfile :**
+
 Le Dockerfile pour ce conteneur effectue les opérations suivantes :
+
 1. Utilise une image Node.js pour compiler l'application Vue.js à partir des sources.
 2. Copie les fichiers compilés dans un conteneur Nginx pour les servir.
 3. Applique une configuration Nginx personnalisée pour une meilleure performance et sécurité.
