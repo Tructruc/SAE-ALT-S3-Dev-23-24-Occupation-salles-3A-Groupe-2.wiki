@@ -27,7 +27,7 @@ Utilisez Docker Compose pour construire les conteneurs nécessaires en utilisant
 docker compose up --build -d
 ----
 
-TODO a completer
+TODO
 
 == Structure de l'architecture
 
