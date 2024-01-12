@@ -5,11 +5,11 @@
 == Déploiement du projet en local
 
 Prérequis::
-
-Installation de Docker sur votre ordinateur 
+Avoir installé Docker sur votre ordinateur 
 
 === Clonage du référentiel
 Pour commencer, clonez le référentiel du projet depuis le dépôt Git en utilisant la commande suivante :
+
 [source, bash]
 ----
 git clone https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2.git
