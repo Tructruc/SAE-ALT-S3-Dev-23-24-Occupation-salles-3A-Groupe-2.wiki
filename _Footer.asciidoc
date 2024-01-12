@@ -1,0 +1,7 @@
+= SAE Alternant Dev Occupation salles
+
+- link:https://github.com/P4C-M4N[Thomas Silvestre]
+- link:https://github.com/Tructruc[Émilien Fieu]
+- link:https://github.com/enzofrnt[Enzo Fournet]
+- link:https://github.com/Baraphe[Raphaël Bar]
+- link:https://github.com/mel2k3n[(Melissa Dequesne)]
