@@ -4,8 +4,6 @@
 
 == Déploiement du projet en local
 
-=== En production
-=== En phase de dev
 Prérequis:
 Avoir installé Docker sur votre ordinateur 
 
