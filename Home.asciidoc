@@ -4,3 +4,5 @@ Vous trouverez ici toute la documentation du projet.
 
 * https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/wiki/Documentation-Technique[Documentation Technique]
 * https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/wiki/Documentation-Utilisateur[Documentation Utilisateur]
+
+* https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/wiki/Cahier-de-Test[Cahier de Test]
