@@ -15,19 +15,9 @@ Sur cette page de Wiki, vous retrouverez tous les test du projet.
 == Test de récupération des données
 
 - Protocole de test :
-On envoie une requête HTTP de type GET à l'API du Back pour obtenir
+Nous envoyons une requête HTTP de type GET à l'API du serveur backend pour obtenir la réponse. Cela peut être réalisé à l'aide de n'importe quel outil adapté à la gestion des requêtes HTTP.
 
 - Requête à envoyer :
-
-- Retour Attendu :
-
-== Test de récupération des capteurs
-
-- Protocole de test :
-On envoie une requête HTTP de type GET à l'API du Back pour obtenir
-
-- Requête à envoyer :
-
 
 [source,curl]
 ----
@@ -39,16 +29,62 @@ http://localhost:8000/Data
 - Résultat :
 OK 🥇 
 
-== Test de récupération d'un capteur en particulier.
+== Test de récupération des capteurs
+
+- Protocole de test :
+Nous envoyons une requête HTTP de type GET à l'API du serveur backend pour obtenir la réponse. Cela peut être réalisé à l'aide de n'importe quel outil adapté à la gestion des requêtes HTTP.
 
 - Requête à envoyer :
 
-http://localhost:8000/Data/<deveui>/
+[source,curl]
+----
+http://localhost:8000/Sensor
+----
 
-exemple :
+- Retour Attendu :
 
-+http://localhost:8000/Data/24e124128c017317/+
+- Résultat :
+OK 🥇 
 
-== Test de récupération des capteurs
+== Test de récupération d'un capteur en particulier.
+
+- Protocole de test :
+Nous envoyons une requête HTTP de type GET à l'API du serveur backend pour obtenir la réponse. Cela peut être réalisé à l'aide de n'importe quel outil adapté à la gestion des requêtes HTTP.
+
+- Requête à envoyer :
+
+[source, curl]
+----
+http://localhost:8000/Sensor/<deveui>
+----
+
+- Exemple :
+
+[source, curl]
+----
+http://localhost:8000/Sensor/24e124128c017317
+----
+
+- Retour Attendu :
+
+- Résultat :
+OK 🥇 
+
+== Test de récupération des données
+
+- Protocole de test :
+Nous envoyons une requête HTTP de type GET à l'API du serveur backend pour obtenir la réponse. Cela peut être réalisé à l'aide de n'importe quel outil adapté à la gestion des requêtes HTTP.
+
+- Requête à envoyer :
+
+[source, curl]
+----
+http://localhost:8000/Sensor/<deveui>/
+----
+
+- Retour Attendu :
+
+- Résultat :
+OK 🥇 
 
 = FrontEnd
