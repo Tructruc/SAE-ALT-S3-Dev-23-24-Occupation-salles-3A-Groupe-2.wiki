@@ -27,8 +27,100 @@ http://localhost:8000/Data
 
 - Retour Attendu :
 
+[source,json]
+----
+[
+    {
+        "id": <id>,
+        "time": <time>,
+        "temperature": <temperature>,
+        "humidity": <humidity>,
+        "activity": <activity>,
+        "co2": <co2>,
+        "tvoc": <tvoc>,
+        "illuminance": <illuminance>,
+        "infrared": <infrared>,
+        "infrared_and_visible": <infrared_and_visible>,
+        "pressure": <pressure>,
+        "sensor": <sensor>
+    }
+]
+----
+
 - Résultat :
+
+[source,json]
+----
+[
+    {
+        "id": 1,
+        "time": "2024-01-10T15:48:27.809789",
+        "temperature": 19.7,
+        "humidity": 35.5,
+        "activity": 6.0,
+        "co2": 1188.0,
+        "tvoc": 334.0,
+        "illuminance": 11.0,
+        "infrared": 5.0,
+        "infrared_and_visible": 15.0,
+        "pressure": 993.2,
+        "sensor": "24e124128c013070"
+    },
+    {
+        "id": 2,
+        "time": "2024-01-10T15:50:55.263118",
+        "temperature": 22.0,
+        "humidity": 37.0,
+        "activity": 102.0,
+        "co2": 1551.0,
+        "tvoc": 273.0,
+        "illuminance": 40.0,
+        "infrared": 6.0,
+        "infrared_and_visible": 31.0,
+        "pressure": 993.8,
+        "sensor": "24e124128c014516"
+    }
+]
+----
+
 OK 🥇 
+
+=== Test de récupération des données trié par date
+
+- Protocole de test :
+Nous envoyons une requête HTTP de type GET à l'API du serveur backend pour obtenir la réponse. Cela peut être réalisé à l'aide de n'importe quel outil adapté à la gestion des requêtes HTTP.
+
+- Fromat de date possible :
+
+[source,bash]
+----
+%Y-%m-%dT%H:%M:%S.%f %z
+
+%Y-%m-%dT%H:%M:%S.%f
+----
+
+- Requête à envoyer :
+
+[source,curl]
+----
+http://localhost:8000/Data?from=<%Y-%m-%dT%H:%M:%S.%f>
+
+http://localhost:8000/Data?to=<%Y-%m-%dT%H:%M:%S.%f>
+
+http://localhost:8000/Data?to=<%Y-%m-%dT%H:%M:%S.%f>&to=<%Y-%m-%dT%H:%M:%S.%f>
+----
+
+- Retour Attendu :
+
+[source,json]
+----
+----
+
+- Résultat :
+
+[source,json]
+----
+----
 
 === Test de récupération des capteurs
 
@@ -38,6 +130,7 @@ Nous envoyons une requête HTTP de type GET à l'API du serveur backend pour obt
 - Requête à envoyer :
 
 [source,curl]
+
 ----
 http://localhost:8000/Sensor
 ----
@@ -139,7 +232,47 @@ http://localhost:8000/Sensor/24e124128c017317
 
 - Retour Attendu :
 
+[source,json]
+----
+[
+    {
+        "deveui": "24e124128c017317",
+        "devicename": <devicename>,
+        "room": <room>,
+        "building": <building>,
+        "floor": <floor>,
+        "batterylevel": <batterylevel>,
+        "externalpowersource": <externalpowersource>,
+        "all_data": [
+            <id_data>,
+            <id_data>
+        ]   
+     }
+]   
+----
+
+
 - Résultat :
+
+[source,json]
+----
+[
+    {
+        "deveui": "24e124128c017317",
+        "devicename": "AM107-36",
+        "room": "E106",
+        "building": "E",
+        "floor": 1,
+        "batterylevel": 6.69,
+        "externalpowersource": false,
+        "all_data": [
+            13,
+            58
+        ]
+     }    
+]        
+----
+
 OK 🥇 
 
 === Test de récupération des données
@@ -164,8 +297,8 @@ http://localhost:8000/Sensor/<deveui>/
 
 [source,json]
 ----
-
 ----
+
 OK 🥇 
 
 == FrontEnd
