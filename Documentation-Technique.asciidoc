@@ -4,7 +4,7 @@
 
 == Déploiement du projet en local
 
-Prérequis::
+Prérequis:
 Avoir installé Docker sur votre ordinateur 
 
 === Clonage du référentiel
@@ -21,17 +21,12 @@ Déplacez vous dans le répertoire _deploiement_ à l'aide de la commande
 ---- 
 cd deploiement 
 ----
-Utilisez Docker Compose pour construire les conteneurs nécessaires en utilisant le fichier docker-compose.yml fourni. 
+Utilisez Docker Compose pour construire les conteneurs nécessaires en utilisant le fichier docker-compose.yml. 
 [source, bash] 
 ---- 
-docker-compose build 
+docker compose up --build -d
 ----
-=== Démarrage des conteneurs
-Une fois les conteneurs construits, démarrez l'application en utilisant la commande suivante :
-[source, bash] 
----- 
-docker-compose up -d
-----
+
 TODO a completer
 
 == Structure de l'architecture
