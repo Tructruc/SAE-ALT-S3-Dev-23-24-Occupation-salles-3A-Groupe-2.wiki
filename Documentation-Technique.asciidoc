@@ -2,7 +2,7 @@
 :toc:
 :toc-title: Sommaire
 
-== Déploiement du projet en local
+== Déploiement du projet
 
 Prérequis:
 Avoir installé Docker sur votre ordinateur 
@@ -31,7 +31,9 @@ Utilisez ensuite Docker Compose pour construire les conteneurs nécessaires en u
 ---- 
 docker compose up -d
 ----
-_Tant que vous n'apportez pas de modification à l'application et que vous êtes en production, il est inutile de reconstruire l'application._
+L'application est donc maintenant lancé et accessible.
+
+_Tant que vous n'apportez pas de modification à l'application et que vous êtes en production, il est inutile de reconstruire l'application avec --build._
 
 Si nécessaire, vous pouvez utiliser le fichier .env situer dans `deploiement-prod` pour modifier les variables d'environnement utilisé par le BackEnd en prod.
 
@@ -60,6 +62,22 @@ Utilisez ensuite Docker Compose pour construire les conteneurs nécessaires en u
 docker compose up -d --build
 ----
 _Tant que vous n'apportez pas de modification à l'application, il n'est pas nécessaire de la reconstruire, mais puisque nous sommes en développement, nous le recommandons._
+
+Ensuite si vous utilisser docker-desktop connecter vous directement au terminal du container _django-backend_. Pensez à utiliser le terminal avec bash : _/bin/bash_
+
+Ou via la commande suivante :
+[source, bash] 
+---- 
+docker exec -it <id-du-containe-django-backendr> /bin/bash
+---- 
+
+Puis pour lancer l'API executez la command :
+[source, bash] 
+---- 
+python manage.py startserver
+---- 
+
+L'API est maintenant lancé. Le front pourra récupérer les données.
 
 Si nécessaire, vous pouvez utiliser le fichier .env situer dans `deploiement-dev` pour modifier les variables d'environnement utilisé par le BackEnd en dev.
 
@@ -253,6 +271,10 @@ Le port 8081 est mappé sur le port 8080 du conteneur, permettant ainsi d'accéd
 - Aucun volume spécifique n'est requis pour ce conteneur, car l'interface utilisateur est entièrement compilée et servie par Nginx.
 
 **Dockerfile :** Aucun Dockerfile n'est nécessaire pour la base de données, car nous utilisons l'image TimescaleDB standard.
+
+=== Fichier _.env_ en Dev et en Prod
+
+Le fichier _.env_ contient les variable d'environement qui permette d'executer avec des paramètre spécifique l'application.
 
 == Cas d'utilisations
 
