@@ -15,30 +15,85 @@ Pour commencer, clonez le référentiel du projet depuis le dépôt Git en utili
 git clone https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2.git
 ----
 
-=== Construction du Docker Compose
-Déplacez-vous dans le répertoire _deploiement_ à l'aide de la commande 
+=== En production
+
+==== Construction du Docker Compose
+Déplacez-vous dans le répertoire _deploiement-prod_ à l'aide de la commande.
 
 [source, bash] 
 ---- 
-cd deploiement 
+cd deploiement-prod
 ----
 
 Utilisez ensuite Docker Compose pour construire les conteneurs nécessaires en utilisant le fichier `docker-compose.yml`. 
 
 [source, bash] 
 ---- 
-docker compose up --build -d
+docker compose up -d
 ----
+_Tant que vous n'apportez pas de modification à l'application et que vous êtes en production, il est inutile de reconstruire l'application._
 
-Si nécessaire, vous pouvez utiliser le fichier .env situer dans `deploiement` pour modifier les variables d'environnement utilisé par le BackEnd et l'API.
+Si nécessaire, vous pouvez utiliser le fichier .env situer dans `deploiement-prod` pour modifier les variables d'environnement utilisé par le BackEnd en prod.
 
 [source, bash] 
 ---- 
-$ ./deploiement : ls
+$ ./deploiement-prod : ls
+├── databse (Apparait lorsque l'app est lancé)
 ├── .env
-├── docker-compose.yml
-└── my_postgresql.conf
+└── docker-compose.yml
 ----
+
+=== En développement
+
+==== Construction du Docker Compose
+Déplacez-vous dans le répertoire _deploiement-dev_ à l'aide de la commande.
+
+[source, bash] 
+---- 
+cd deploiement-dev
+----
+
+Utilisez ensuite Docker Compose pour construire les conteneurs nécessaires en utilisant le fichier `docker-compose.yml`. 
+
+[source, bash] 
+---- 
+docker compose up -d --build
+----
+_Tant que vous n'apportez pas de modification à l'application, il n'est pas nécessaire de la reconstruire, mais puisque nous sommes en développement, nous le recommandons._
+
+Si nécessaire, vous pouvez utiliser le fichier .env situer dans `deploiement-dev` pour modifier les variables d'environnement utilisé par le BackEnd en dev.
+
+[source, bash] 
+---- 
+$ ./deploiement-dev : ls
+├── databse (Apparait lorsque l'app est lancé)
+├── .env
+└── docker-compose.yml
+----
+
+== Accéder à l'application
+
+=== En dev et en prod
+
+**Front-End :**
+[source, bash] 
+---- 
+http://localhost:8080
+---- 
+
+=== En dev
+
+**Back-End API :**
+[source, bash] 
+---- 
+http://localhost:8000
+---- 
+
+**Back-End Adminer :**
+[source, bash] 
+---- 
+http://localhost:8081
+---- 
 
 == Architecture
 
