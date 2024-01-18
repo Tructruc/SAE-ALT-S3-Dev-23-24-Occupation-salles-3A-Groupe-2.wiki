@@ -276,6 +276,30 @@ Le port 8081 est mappé sur le port 8080 du conteneur, permettant ainsi d'accéd
 
 Le fichier _.env_ contient les variable d'environement qui permette d'executer avec des paramètre spécifique l'application.
 
+[source,env] 
+---- 
+# Env variable for database
+POSTGRES_PASSWORD=postgres (Mot de passe de la base de données)
+POSTGRES_USER=postgres (Utilisateur de la base de données)
+POSTGRES_DB=data-iot (Nom de la base de données contenant les données)
+DB_ENGINE=django.db.backends.postgresql (Engine de la base données utilisé par Django)
+DB_HOST=172.69.69.3 (IP de la base de données)
+DB_PORT=5432 (PORT de la base de données)
+
+# Env variable for Djangp
+DJANGO_HOST=172.69.69.2 (IP de Django)
+DJANGO_PORT=8000 (Port de Django)
+
+# Env variable for timezone
+TZ=Europe/Paris (Timezone utilisé das toute l'app)
+
+# Env variable for API url
+API_URL=http://localhost:8000 (URL de l'API)
+
+# Définition des paramètres de l'application Django à utiliser
+DJANGO_SETTINGS_MODULE=project.settings.pro_settings (Définition des settings qui sont utilisé par Django)
+----
+
 == Cas d'utilisations
 
 image::http://www.plantuml.com/plantuml/png/VL9BRXGn4DttAKgpoOPiE00AP12mY92YY7sDNJDZKLqshh84GXo0eyo6Iyp5i7jmCA5XrwxtUNRrkr73R6NcYMblO15oE1mDVCZaB4IP9dGMCxmMfN0G50FKuVGBFd-tuaD7BzyTsxmXRLQ2rHHUeOMPn3QDEI8TwAexcdUL_qxsCSyL-rHeqLpcuxWhxabJ5CKT4znX42D1SHVLW0tGD2Lq7_50y38b3WxRRU3hL9GSAi7cjceA6sNWgsFG6jC2mLz5vqgwq3qfA3AJBacFahUF_5K_11_QdS8kSB3p2T1P8MRwf-5su0-U7u8MvA2KuP0n7LkY0XbOUosMpzKGTZ7xnUqt-u74joNegXK96Cr98PzFnC2auAD8FMZpItMiLDNFWCiS96fxGqkzVV_yIT2sweZqeTdT4_4Vwn0y_x1CIu33nTj_qNsKfNv2hH8Gop8_d_OOcDkbmI_yP5HoNrFtsZxLJz-ceR_NrozMVrAlRIUiBNsji8s_kjQ_cpfGLnUptjAc-k_pRcfacVad[]
