@@ -4,7 +4,7 @@
 == Utiliser l'application
 
 Prérequis:
-Avoir lancé le service (voir la [doc technique](https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/wiki/Documentation-Technique)).
+Avoir lancé le service (voir la link:https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/wiki/Documentation-Technique[doc technique]).
 
 == Naviguer dans l'interface
 Vous pouvez accéder à l'interface par le lien suivant :
