@@ -4,6 +4,10 @@
 
 Date: 19-01-2024
 
+Sur cette page vous retrouverez toute la documentation technique de l'application.
+
+---
+
 == Déploiement du projet
 
 === Prérequis
