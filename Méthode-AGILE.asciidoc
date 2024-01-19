@@ -23,7 +23,7 @@ image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Gro
 
 image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/46050049/f68ba6ac-4aad-4c72-bb33-cf3325243a6f[]
 
-== Retour d’expérience de Sprint 1
+== Retour d’expérience de Sprint 2
 
 * Raphaël a dessiné la carte du Bâtiment A, de la bibliothèque et des amphithéâtres. Il a aussi commencé la page qui liste les salles.
 * Thomas a implémenté les cartes avec l’affichage du taux de CO2, d’humidité, la température et l’activité des salles. Ainsi que l’ouverture du détail de la salle au clic. Il a rencontré des difficultés pour recharger les composants lors du changement de sélection. Il a aussi eu besoin de refactorer le code de génération des cartes pour qu’il puisse utiliser les nouvelles fonctionnalités.
