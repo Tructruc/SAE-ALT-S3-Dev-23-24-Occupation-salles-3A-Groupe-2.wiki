@@ -7,6 +7,8 @@ Date: 19-01-2024
 
 Sur cette page du Wiki, vous retrouverez des tutoriel d'utilisation de l'ui de l'application.
 
+---
+
 == Prérequis
 Avant de commencer, assurez-vous que l'application est lancée. Pour plus de détails, consultez la link:https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/wiki/Documentation-Technique-%E2%80%90-SAE%E2%80%90ALT%E2%80%90S3%E2%80%90Dev%E2%80%9023%E2%80%9024%E2%80%90Occupation%E2%80%90salles[Documentation Technique].
 
