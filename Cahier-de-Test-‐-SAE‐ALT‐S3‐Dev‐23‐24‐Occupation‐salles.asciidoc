@@ -488,6 +488,68 @@ On observe donc que cela fonctionne.
 
 OK 19-01-2024 🥇 
 
+=== Test de récupération des salles
 
+- Protocole de test :
+Nous envoyons une requête HTTP de type GET à l'API du serveur backend pour obtenir la réponse. Cela peut être réalisé à l'aide de n'importe quel outil adapté à la gestion des requêtes HTTP.
+
+- Requête à envoyer :
+
+[source,curl]
+----
+http://localhost:8000/ByRoom
+----
+
+- Résultat Attendu :
+
+[source,json]
+----
+[
+    {
+        "room": <room_name>,
+        "all_data": [
+            <id_data>,
+            <id_data>,
+            (...),
+            <id_data>,
+            <id_data>
+        ],
+        "sensor": <deveui>,
+        "building": <building>,
+        "floor": <floor>
+    },
+    (....)
+]
+----
+
+- Résultat :
+
+[source,json]
+----
+[
+    {
+        "room": "B212",
+        "all_data": [
+            22,
+            74,
+            1284
+        ],
+        "sensor": "24e124128c014695",
+        "building": "B",
+        "floor": 2
+    },
+    {
+        "room": "E100",
+        "all_data": [
+            37,
+            1248,
+            1299
+        ],
+        "sensor": "24e124128c019569",
+        "building": "E",
+        "floor": 1
+    }
+]
+----
 
 == FrontEnd
