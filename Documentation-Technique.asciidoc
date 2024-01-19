@@ -213,7 +213,7 @@ class Data(TimescaleModel):
    - Exemple de retour : Liste d'objets `Data` avec des attributs comme `temperature`, `humidity`, etc.
 
 2. **Récupération des données triées par date**
-   - Endpoint : `GET /Data?from=<date>&to=<date>`
+   - Endpoint : `GET /<Data ou ByRoom>?from=<date>&to=<date>`
    - Fonction : Récupère les données dans une plage de dates spécifique.
    - Formats de date supportés : `%Y-%m-%dT%H:%M:%S.%f %z` et `%Y-%m-%dT%H:%M:%S.%f`
 
@@ -225,9 +225,17 @@ class Data(TimescaleModel):
    - Endpoint : `GET /Sensor/<deveui>`
    - Fonction : Récupère les informations d'un capteur spécifique par son `deveui`.
 
-5. **Récupération avec profondeur spécifique (`depth`)** 
+5. **Récupération avec profondeur n'importe quel objet (`depth`)** 
    - Endpoint : `GET /<endpoint>?depth=<x>`
    - Fonction : Permet de récupérer des informations détaillées pour les objets liés, en spécifiant la profondeur.
+
+6. **Récupération de toutse les données par salles (`ByRoom`)** 
+   - Endpoint : `GET /ByRoom/`
+   - Fonction : Permet de récupérer des données par salle.
+
+7. **Récupération des `X` dernières valeur (`ByRoom`)**
+   - Endpoint : `GET /ByRoom/?last_data=<x>`
+   - Fonction : Permet de récupérer les X dernières données par salle.
 
 Ces endpoints fournissent une interface robuste pour interagir avec l'API, permettant une récupération efficace et précise des données des capteurs.
 
@@ -391,3 +399,16 @@ Voici un exemple de salle :
 
 Dans cet exemple, la salle a pour id "amphi2".
 La balise "path" définit les coordonnées des points de la salle.
+
+== Github Action
+
+Deux Github Actions ont été mises en place sur le projet.
+
+=== DjangoCI
+
+Django CI permet de lancer les tests de l'application Django et de vérifier que tout fonctionne correctement sur l'API.
+(Test non terminé)
+
+=== DockerfileCI
+
+Dockerfile CI permet de pousser les images des Dockerfiles de production sur [DockerHub](https://hub.docker.com/) pour faciliter le déploiement de l'application et éviter un build lorsque l'application est mise en production et non modifiée.
