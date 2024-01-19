@@ -355,3 +355,39 @@ Si la valeur est inférieure à la valeur critique, la couleur de la jauge passe
 === Composant Indicateur de batterie `battery.vue`
 
 Ce composant affiche un indicateur de batterie, il est basé sur un graphique _bar_ de la librairie _chart.js_. Il est paramétré pour que la valeur de la batterie soit affichée en vert si elle est supérieure à 20% et en rouge si elle est inférieure à 20%.
+
+== Plans de l'IUT
+
+Les plans de l'iut ont été créés au format SVG, sur la base d'un fichier link:http://www.inkscape.org/[Inkscape].
+
+=== Editer un SVG manuellement
+
+Un fichier SVG est un fichier XML, il est donc possible de l'éditer avec un éditeur de texte.
+Lors de ce projet, les fichiers SVG ont été créés à partir de plans au format PNG, vectorisés grâce à la fonctionnalité dédiée de Inkscape.
+
+La structure générale d'un fichier SVG est la suivante (avec certaines valeurs susceptibles de changer) :
+
+[source, xml] 
+---- 
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg viewBox="0 0 1417.3333 524" version="1.1" id="svg6" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg">
+  <defs id="defs6" />
+
+  ...
+
+</svg>
+----
+
+Dans le contexte de cette application, les éléments sont groupés par salle, et chaque salle a son propre id.
+Voici un exemple de salle :
+
+[source, xml]
+----
+<g id="amphi2" class="changeColor">
+   <title>Amphi2</title>
+   <path d="m197.54 160.51-3.0222-2.8106-4.2232 3.9314-14.297-0.0644-0.0122-3.6036-0.15938 8.1242-3.2243 0.0536-0.0118-27.881c9.2976-2.0089 18.275-1.6085 26.077-4e-3l-0.20947 21.247z"/>
+</g>
+----
+
+Dans cet exemple, la salle a pour id "amphi2".
+La balise "path" définit les coordonnées des points de la salle.
