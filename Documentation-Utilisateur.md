@@ -1,3 +1,6 @@
+:toc:
+:toc-title: Sommaire
+
 == Utiliser l'application
 
 Prérequis:
