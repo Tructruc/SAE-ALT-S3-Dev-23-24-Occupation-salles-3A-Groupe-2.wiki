@@ -33,7 +33,7 @@ image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Gro
 
 == Salles
 
-La page "Salles" intègre une liste de tous les capteurs. À terme, ces capteurs seront triés par bâtiement.
+La page "Salles" intègre une liste de tous les capteurs. À terme, ces capteurs seront triés par bâtiement. Elle permet d'avoir une vue d'ensemble.
 
 Exemple d'affichage :
 
