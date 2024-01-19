@@ -303,3 +303,42 @@ DJANGO_SETTINGS_MODULE=project.settings.pro_settings (Définition des settings q
 == Cas d'utilisations
 
 image::http://www.plantuml.com/plantuml/png/VL9BRXGn4DttAKgpoOPiE00AP12mY92YY7sDNJDZKLqshh84GXo0eyo6Iyp5i7jmCA5XrwxtUNRrkr73R6NcYMblO15oE1mDVCZaB4IP9dGMCxmMfN0G50FKuVGBFd-tuaD7BzyTsxmXRLQ2rHHUeOMPn3QDEI8TwAexcdUL_qxsCSyL-rHeqLpcuxWhxabJ5CKT4znX42D1SHVLW0tGD2Lq7_50y38b3WxRRU3hL9GSAi7cjceA6sNWgsFG6jC2mLz5vqgwq3qfA3AJBacFahUF_5K_11_QdS8kSB3p2T1P8MRwf-5su0-U7u8MvA2KuP0n7LkY0XbOUosMpzKGTZ7xnUqt-u74joNegXK96Cr98PzFnC2auAD8FMZpItMiLDNFWCiS96fxGqkzVV_yIT2sweZqeTdT4_4Vwn0y_x1CIu33nTj_qNsKfNv2hH8Gop8_d_OOcDkbmI_yP5HoNrFtsZxLJz-ceR_NrozMVrAlRIUiBNsji8s_kjQ_cpfGLnUptjAc-k_pRcfacVad[]
+
+
+== Interface VueJS
+
+=== Composant Principal `App.vue`
+
+Le composant principal de l’application contient le composant du Header, et le composant par défault qui est le composant de la carte de l’IUT
+
+=== Composant Header `Header.vue`
+
+Le composant Header contient deux boutons, un pour revenir à l’acceuil et un pour afficher la page de selection des salles. Il contient également une barre de recherche qui permettra à termes de rechercher une salle en particulier.
+
+=== Composant Graphique `TimeLine.vue`
+
+Ce composant affiche un graphique _line_ de la librairie _chart.js_. Le graphique est configuré pour utiliser le temps en abscisse et les données en ordonnée. Cela permet d’afficher les données de manière chronologique et espacée temporellement.
+
+Les couleurs des séries de données ont été récupérées grâce à la librairie python _matplotlib_.
+
+Seules les séries de température et d’humidité sont activé au chargement du composant pour éviter d’avoir un graphique trop chargé.
+
+
+=== Composant Jauge `Gauge.vue`
+
+Ce composant affiche une jauge, elle est basée sur un graphique _doughnut_ de la librairie _chart.js_.
+
+On peut paramétrer :
+
+* Le minimum
+* Le maximum
+* La valeur
+* Le nom de la valeur
+* L’unité de la valeur
+* La valeur critique
+
+Si la valeur est inférieure à la valeur critique, la couleur de la jauge passe au rouge. Si la valeur dépasse la valeur maximale, la jauge n’augmente plus mais la valeur affichée continue d’augmenter.
+
+=== Composant Indicateur de batterie `battery.vue`
+
+Ce composant affiche un indicateur de batterie, il est basé sur un graphique _bar_ de la librairie _chart.js_. Il est paramétré pour que la valeur de la batterie soit affichée en vert si elle est supérieure à 20% et en rouge si elle est inférieure à 20%.
