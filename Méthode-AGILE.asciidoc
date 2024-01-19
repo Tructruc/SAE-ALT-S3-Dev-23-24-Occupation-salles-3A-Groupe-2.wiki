@@ -22,3 +22,14 @@ image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Gro
 * Carte interactive : Vidéo de démonstration : https://www.youtube.com/shorts/8zw30NFG4O8[]
 
 image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/46050049/f68ba6ac-4aad-4c72-bb33-cf3325243a6f[]
+
+== Retour d’expérience de Sprint 1
+
+* Raphaël a dessiné la carte du Bâtiment A, de la bibliothèque et des amphithéâtres. Il a aussi commencé la page qui liste les salles.
+* Thomas a implémenté les cartes avec l’affichage du taux de CO2, d’humidité, la température et l’activité des salles. Ainsi que l’ouverture du détail de la salle au clic. Il a rencontré des difficultés pour recharger les composants lors du changement de sélection. Il a aussi eu besoin de refactorer le code de génération des cartes pour qu’il puisse utiliser les nouvelles fonctionnalités.
+* Enzo a ajouté à l’API l’endpoint `ByRoom`, un moyen de trier les données dans le temps. Il a jouté des GitHub actions pour créer des images docker et réaliser des tests. Il s’est occupé d’améliorer le fonctionnement global de l’API notamment en ajoutant :
+** Un système de logs
+** Une nouvelle gestion des déconnexions de MQTT 
+** La vérification de la pertinence des données.
+* Émilien s'est occupé de créer les composants de jauge et de batterie. Il a dû refaire le composant de graphique, car il ne correspondait pas au nouveau fonctionnement. Il a aussi fini la page de détail de la salle.
+
