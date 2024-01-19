@@ -411,4 +411,4 @@ Django CI permet de lancer les tests de l'application Django et de vérifier que
 
 === DockerfileCI
 
-Dockerfile CI permet de pousser les images des Dockerfiles de production sur [DockerHub](https://hub.docker.com/) pour faciliter le déploiement de l'application et éviter un build lorsque l'application est mise en production et non modifiée.
+Dockerfile CI permet de pousser les images des Dockerfiles de production sur https://hub.docker.com/[DockerHub] pour faciliter le déploiement de l'application et éviter un build lorsque l'application est mise en production et non modifiée.
