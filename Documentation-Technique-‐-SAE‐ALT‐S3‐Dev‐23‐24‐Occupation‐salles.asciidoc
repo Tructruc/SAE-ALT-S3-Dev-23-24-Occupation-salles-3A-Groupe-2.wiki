@@ -148,6 +148,16 @@ image::https://www.plantuml.com/plantuml/png/RT5VQy8m403mztwAetlPO8BRYr14P8p2aC5
 
 Le conteneur Django agit en tant que back-end pour l'application. Créé à partir d'un Dockerfile spécifique, il configure l'environnement nécessaire pour exécuter l'API REST de l'application. Des processus sont lancés au sein du projet Django afin d'écouter le broker MQTT. Ces processus permettent ensuite de créer en base de données les objets correspondant aux données reçues.
 
+---
+
+**Attention  ⚠️  !**
+
+**L'application nécessite environ quinze minutes pour s'initialiser et récupérer les informations et données relatives à tous les capteurs. Ceci est dû au fait que l'API remplit progressivement la base de données au fur et à mesure de la réception des messages MQTT.**
+
+**Ce système a été conçu de façon à ce que tout nouveau capteur du même type ajouté soit automatiquement intégré dans la base de données et associé à sa salle, à condition que cette dernière soit mentionnée dans le message MQTT. De cette manière, la salle apparaîtra directement sur l'interface utilisateur, à condition qu'elle fasse partie des salles prises en charge par le Front.**
+
+---
+
 **IP :** `172.69.69.3`
 
 **NAT/Port Forwarding dans Docker :** `8000:8000`
