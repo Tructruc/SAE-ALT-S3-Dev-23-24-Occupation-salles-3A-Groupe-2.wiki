@@ -3,7 +3,7 @@
 :toc-title: Table des matières
 :sectnums:
 
-Date: 12-01-2024
+Date: 19-01-2024
 
 Sur cette page de Wiki, vous retrouverez tous les test du projet.
 
@@ -84,7 +84,7 @@ http://localhost:8000/Data
 ]
 ----
 
-OK 12-01-2024 🥇 
+OK 19-01-2024 🥇 
 
 === Test de récupération des données trié par date (from=x&to=x)
 
@@ -293,7 +293,7 @@ http://localhost:8000/Sensor
 ]
 ----
 
-OK 12-01-2024 🥇 
+OK 19-01-2024 🥇 
 
 === Test de récupération d'un capteur en particulier.
 
@@ -357,7 +357,7 @@ http://localhost:8000/Sensor/24e124128c017317
 ]        
 ----
 
-OK 12-01-2024 🥇 
+OK 19-01-2024 🥇 
 
 === Test de récupération en profondeur (depth=x)
 
@@ -486,7 +486,7 @@ http://localhost:8000/Sensor
 
 On observe donc que cela fonctionne.
 
-OK 12-01-2024 🥇 
+OK 19-01-2024 🥇 
 
 
 
