@@ -4,8 +4,9 @@
 
 == Déploiement du projet
 
-Prérequis:
-Avoir installé Docker sur votre ordinateur 
+=== Prérequis
+
+Avoir installé Docker sur votre ordinateur, et avoir un accés à internet ainsi qu'au broker MQTT `mqtt://chirpstack.iut-blagnac.fr:1883`.
 
 === Clonage du repo GitHub
 Pour commencer, clonez le référentiel du projet depuis le dépôt Git en utilisant la commande suivante :
