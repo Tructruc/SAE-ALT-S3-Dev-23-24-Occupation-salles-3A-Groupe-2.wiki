@@ -1,41 +1,48 @@
+= Documentation de l'Application
 :sectnums:
 :toc:
 :toc-title: Sommaire
 
-== Prérequis :
-Avoir lancé l'appliation (voir la link:https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/wiki/Documentation-Technique[doc technique]).
+== Prérequis
+Avant de commencer, assurez-vous que l'application est lancée. Pour plus de détails, consultez la link:https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/wiki/Documentation-Technique-%E2%80%90-SAE%E2%80%90ALT%E2%80%90S3%E2%80%90Dev%E2%80%9023%E2%80%9024%E2%80%90Occupation%E2%80%90salles[Documentation Technique].
 
-== Utiliser l'application
+== Utilisation de l'Application
 
-=== Accueil
-Vous pouvez accéder à l'interface par le lien suivant :
+La page web de l'application est accessible via l'adresse `http://localhost:8080/`.
+_Vérifiez que l'application est bien démarrée si l'accès échoue._
 
-http://localhost:8080/
+=== Page d'Accueil
 
-La page d'accueil comporte le plan interactif de l'IUT.
+La page d'accueil offre un plan interactif de l'IUT de Blagnac.
 
-image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/4c70b93f-268f-46b8-94a7-65c1e1e6f9e5[]
+image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/4c70b93f-268f-46b8-94a7-65c1e1e6f9e5["Page d'Accueil", width=800]
 
-Vous pouvez cliquer sur les différents bâtiments pour afficher la sélection des étages.
+Interagissez avec le plan en cliquant sur les différents bâtiments pour les afficher de manière détaillée. Vous pourrez ensuite sélectionner un étage pour voir les salles associées.
 
-À ce jour, seuls les bâtiments B et E peuvent être consultés.
+_Remarque : Actuellement, seuls les bâtiments B et E sont disponibles._
 
-image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/2b089029-24ec-455d-8cab-48cab81965d1[]
+---
 
-Vous pouvez ensuite accéder aux données par étage en cliquant sur l'étage qui vous intéresse.
+image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/2b089029-24ec-455d-8cab-48cab81965d1["Bâtiment B", width=800]
 
-image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/05fdf78d-b8ce-47e0-bb51-8857b281ea81[]
+Choisissez un étage pour visualiser son plan.
 
-Les cases colorées représentent les salles où des valeurs ont été récupérées. Si une salle est grisée, cela signifie qu'aucune valeur n'est présente.
+---
 
-Il est possible de changer les données affichées grâce à la liste déroulante située au milieu de la page. Les différentes options sont Température, Humidité, CO2 et Présence.
+image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/05fdf78d-b8ce-47e0-bb51-8857b281ea81["Étage du bâtiment B", width=800]
 
-image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/8d08a7cf-dfed-47f7-a965-1fda357a1387[]
+Les salles pour lesquelles des données sont collectées sont indiquées en couleur. Une salle grisée signifie soit l'absence de données, soit qu'aucun capteur n'est présent, ou que l'application est en cours de récupération des données (comptez environ 15 minutes). Utilisez la liste déroulante pour choisir le type de données affiché : Température, Humidité, CO2, ou Présence.
 
-=== Salles
+Le petit menu déroulant que vous trouverez au-dessus du plan et si dessous vous permettra de choisir quelles valeurs afficher.
 
-La page "Salles" intègre une liste de tous les capteurs. À terme, ces capteurs seront triés par bâtiement. Elle permet d'avoir une vue d'ensemble.
+image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/8d08a7cf-dfed-47f7-a965-1fda357a1387["Menu déroulant"]
+
+=== Page des Salles
+
+La page "Salles" présente une vue d'ensemble des capteurs.
+
+_Remarque : Actuellement, l'interface n'est pas terminée._
 
 Exemple d'affichage :
 
-image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/317d5b30-844e-49eb-ad3e-ed83d2d048b1[]
+image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/317d5b30-844e-49eb-ad3e-ed83d2d048b1["Affichage par salle", width=800]
