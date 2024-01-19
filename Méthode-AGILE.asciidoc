@@ -4,6 +4,7 @@
 == Backlogs de sprint
 
 * https://github.com/users/Tructruc/projects/3[Sprint 1]
+* https://github.com/users/Tructruc/projects/4[Sprint 2]
 
 == Retour d’expérience Sprint 1
 
