@@ -9,7 +9,7 @@ Avoir lancé le service (voir la link:https://github.com/Tructruc/SAE-ALT-S3-Dev
 == Naviguer dans l'interface
 Vous pouvez accéder à l'interface par le lien suivant :
 
-http://localhost:5173/
+http://localhost:8080/
 
 La page d'accueil comporte le plan interactif de l'IUT.
 
