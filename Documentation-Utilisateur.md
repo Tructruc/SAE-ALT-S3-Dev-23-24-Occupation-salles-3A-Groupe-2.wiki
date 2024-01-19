@@ -1,1 +1,0 @@
-Le prototype actuel de l’application n’est pas suffisamment avancé pour pouvoir être utilisé par un utilisateur, nous pourrons réaliser la documentation utilisateur lorsque le prototype sera suffisamment évolué.
