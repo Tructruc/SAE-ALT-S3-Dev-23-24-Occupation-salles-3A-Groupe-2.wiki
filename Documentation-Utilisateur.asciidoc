@@ -1,12 +1,12 @@
 :toc:
 :toc-title: Sommaire
 
-== Utiliser l'application
+= Utiliser l'application
 
 Prérequis:
-Avoir lancé le service (voir la link:https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/wiki/Documentation-Technique[doc technique]).
+Avoir lancé l'appliation (voir la link:https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/wiki/Documentation-Technique[doc technique]).
 
-== Naviguer dans l'interface
+== Accueil
 Vous pouvez accéder à l'interface par le lien suivant :
 
 http://localhost:8080/
@@ -31,3 +31,10 @@ Il est possible de changer les données affichées grâce à la liste déroulant
 
 image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/8d08a7cf-dfed-47f7-a965-1fda357a1387[]
 
+== Salles
+
+La page "Salles" intègre une liste de tous les capteurs. À terme, ces capteurs seront triés par bâtiement.
+
+Exemple d'affichage :
+
+![Screenshot_20240119_142520](https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/317d5b30-844e-49eb-ad3e-ed83d2d048b1)
