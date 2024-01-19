@@ -315,6 +315,19 @@ Le composant principal de l’application contient le composant du Header, et le
 
 Le composant Header contient deux boutons, un pour revenir à l’acceuil et un pour afficher la page de selection des salles. Il contient également une barre de recherche qui permettra à termes de rechercher une salle en particulier.
 
+=== Composant Plan général `FullIut.vue`
+
+Le composant FullIut affiche le plan global de l'IUT. Tous les plans sont des svg. Il est possible de cliquer sur un batiment pour afficher le détail du batiment. Les évènements sont gérés par @onclick et permette d'afficher uniquement le batiment requis avec la bonne méthode (displayBatB, displayBatE...). Lorsque c'est le cas, le plan de l'iut reste à l'écran mais sa taille diminue (une class small-view s'active lorsque un batiment est affiché).
+
+=== Composant Plan des batiments `BatB.vue`, `BatE.vue`
+
+Ces composants sont les plans des batiments. Comme pour le plan général, ce sont des svg. Il est possible de cliquer sur un étage du batiment pour afficher l'étage souhaité. Les évènements sont gérés comme ci dessus, et une fois un étage choisi, la ,taille du plan du batiment diminue aussi et se place à coté du plan de l'IUT.
+
+=== Composant Étage `BatBRdc.vue`, `BatBetage1.vue`, `BatBetage2.vue`
+
+Ces composants permettent d'afficher à l'écran l'étage voulu. On retrouve le plan de l'étage en svg. Ces composants interroge l'API afin de récupérer les données de chaque salle (utilisation de by-room). Le svg est généré dynamiquement afin d'appliquer la bonne couleur (gris si il n'y a pas de capteurs dans la salle). Par défaut, les couleurs des salles (de bleus a rouge) ayant un capteur correspond à la température actuelle dans la salle. Un sélècteur est présent afin de choisir la donnée à afficher (température, taux de co2, humidité, présence). Le composant est rechargé lorsque on choisi une nouvelle donnée.
+
+
 === Composant Graphique `TimeLine.vue`
 
 Ce composant affiche un graphique _line_ de la librairie _chart.js_. Le graphique est configuré pour utiliser le temps en abscisse et les données en ordonnée. Cela permet d’afficher les données de manière chronologique et espacée temporellement.
