@@ -3,6 +3,7 @@
 :toc-title: Table des matières
 :sectnums:
 
+//<date-doc>
 Date: 19-01-2024
 
 Sur cette page de Wiki, vous retrouverez tous les test du projet.
