@@ -629,7 +629,23 @@ http://localhost:8000/Search/?q=<la-recherche>
 [source,json]
 ----
 [
-   
+    {
+        "all_data": [
+            <id_data>,
+            <id_data>,
+            (...),
+            <id_data>,
+            <id_data>
+        ],
+        "batterylevel": <batterylevel>,
+        "building": <building>,
+        "deveui": <deveui>,
+        "devicename": <devicename>,
+        "externalpowersource": <externalpowersource>,
+        "floor": <floor>,
+        "room": <room>
+    },
+    (...)
 ]
 ----
 
@@ -645,7 +661,26 @@ http://localhost:8000/Search/?q=24e124128c010091
 [source,json]
 ----
 [
-
+    {
+        "all_data": [
+            47,
+            97,
+            121,
+            173,
+            224,
+            (...),
+            1944,
+            1997,
+            2047
+        ],
+        "batterylevel": 100.0,
+        "building": "B",
+        "deveui": "24e124128c010091",
+        "devicename": "AM107-7",
+        "externalpowersource": false,
+        "floor": 0,
+        "room": "B001"
+    }
 ]
 ----
 
