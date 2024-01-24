@@ -3,10 +3,10 @@
 :toc-title: Table des matières
 :sectnums:
 
-//<date-doc>
 Date: 19-01-2024
 
 Sur cette page de Wiki, vous retrouverez tous les test du projet.
+Des test Django ont été mis en place et sont executable en mode dev https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/wiki/Documentation-Technique-%E2%80%90-SAE%E2%80%90ALT%E2%80%90S3%E2%80%90Dev%E2%80%9023%E2%80%9024%E2%80%90Occupation%E2%80%90salles#ex%C3%A9cuter-les-tests-django-back[(voir doc tech)].
 
 ---
 
