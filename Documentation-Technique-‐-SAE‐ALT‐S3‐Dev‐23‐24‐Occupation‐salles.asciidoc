@@ -146,8 +146,6 @@ Ce conteneur est dédié à TimescaleDB, une base de données optimisée pour le
 
 - `./database:/var/lib/postgresql/data` : Ce volume assure la persistance des données de la base.
 
-- `./my_postgresql.conf:/var/lib/postgresql/data/postgresql.conf` : Ce volume permet l'intégration persistante des configurations dans la base de données.
-
 **Configuration :** Le conteneur de la base de données utilise le fichier postgresql.conf, mentionné précédemment, afin de mettre en place des configurations spécifiques pour la base de données.
 
 **Dockerfile :** Aucun Dockerfile n'est nécessaire pour la base de données, car nous utilisons l'image TimescaleDB standard.
@@ -155,6 +153,9 @@ Ce conteneur est dédié à TimescaleDB, une base de données optimisée pour le
 Voici le diagramme de classe de la BD crée par l'ORM de Django:
  
 image::https://www.plantuml.com/plantuml/png/RT5VQy8m403mztwAetlPO8BRYr14P8p2aC50t-LCJWrS4hbSkediky_LojfXtkwNXFjpywGecZqNXZ4bM598KU1KmFbOQYYx2fOgBknW11-Bgpj30JrTxrgM6Fq0DjcnFGS3t7ACKi5RKDgHNDwXAicHgI6keEQ8sZfzdJaW7-8dIOfP35Nm4YCJXkAxw4f-HKMOJk5-zGXtTJsPZCSFi7AUaa6czsY9OJRhMdAsJVtNYv8_aA1ceNxgVVREEZts3Oswvf-P-DmFjOcc7plcx5t0O6Z0OIieP6_P6eDTDowv3G_-78HIwbLvSq7rejlWxtYwNPPF9On6yGGbCgyjAfQNcLMmnrJCATZi-GS0[]
+
+Il est important de noter que la table `Data` est une hypertable, optimisée pour la gestion des séries temporelles de données. Cette optimisation est rendue possible grâce au module https://github.com/jamessewell/django-timescaledb[django-timescaledb].
+
 
 === Django - Back-end de l'application ===
 
@@ -260,9 +261,18 @@ class Data(TimescaleModel):
    - Endpoint : `GET /ByRoom/?last_data=<x>`
    - Fonction : Permet de récupérer les X dernières données par salle.
 
+8. **Effectuer une Recherche**
+   - Endpoint : `GET /Search/?q=<la-recherche>`
+   - Fonction : Cette requête permet de récupérer les informations du capteur correspondant à la recherche effectuée.
+
+9. **Récupérer une Recommandation de Recherche**
+   - Endpoint : `GET /AutoCompletSearch/?q=<la-recherche>`
+   - Fonction : Cette fonctionnalité permet de renvoyer les identifiants de dispositifs (Deveui), les noms de salles ou de capteurs qui semblent correspondre au début de la recherche saisie.
+
+
 Ces endpoints fournissent une interface robuste pour interagir avec l'API, permettant une récupération efficace et précise des données des capteurs.
 
-=== Nginx/VueJS - Interface utilisateur ===
+=== Nginx/VueJS - Front End/Interface utilisateur de l'application ===
 
 Le conteneur Nginx/VueJS fonctionne à la fois comme serveur web et proxy inverse. Ce conteneur est responsable de la gestion des requêtes utilisateur et de leur redirection vers l'application front-end, qui est développée en utilisant Vue.js. Le processus de construction est géré par un Dockerfile spécifique, qui compile et déploie l'interface utilisateur Vue.js.
 
@@ -361,7 +371,7 @@ Le composant principal de l’application contient le composant du Header, et le
 
 === Composant Header `Header.vue`
 
-Le composant Header contient deux boutons, un pour revenir à l’acceuil et un pour afficher la page de selection des salles. Il contient également une barre de recherche qui permettra à termes de rechercher une salle en particulier.
+Le composant Header contient deux boutons, un pour revenir à l’acceuil et un pour afficher la page de selection des salles. Il contient également une barre de recherche qui permet de rechercher une salle en particulier à partir du deveui du capteur, du numéro de salle ou du nom du capteur.
 
 === Composant Plan général `FullIut.vue`
 
