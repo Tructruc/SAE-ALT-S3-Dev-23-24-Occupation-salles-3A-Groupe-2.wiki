@@ -553,4 +553,100 @@ http://localhost:8000/ByRoom
 ]
 ----
 
+On observe donc que cela fonctionne.
+
+OK 19-01-2024 🥇
+
+=== Test d'autocomplétion de recherche
+
+- Protocole de test :
+Nous envoyons une requête HTTP de type GET à l'API du serveur backend pour obtenir la réponse. Cela peut être réalisé à l'aide de n'importe quel outil adapté à la gestion des requêtes HTTP.
+
+- Requête à envoyer :
+
+[source,curl]
+----
+http://localhost:8000/AutoCompletSearch/?q=<la-recherche>
+----
+
+- Résultat Attendu :
+
+[source,json]
+----
+[
+   <Proposition-1>,
+   <Proposition-2>,
+   <Proposition-3>,
+   (...)
+]
+----
+
+- Exemple :
+
+[source, curl]
+----
+http://localhost:8000/AutoCompletSearch/?q=B1
+----
+
+- Résultat :
+
+[source,json]
+----
+[
+   "B001",
+   "B002",
+   "B003",
+   "B101",
+   "B103",
+   "B105",
+   "B106",
+   (..),
+   "B111",
+   "B112",
+   "B113",
+   "B201",
+   "B202",
+   "B203"
+]
+----
+
+OK 19-01-2024 🥇
+
+=== Test de recherche
+
+- Protocole de test :
+Nous envoyons une requête HTTP de type GET à l'API du serveur backend pour obtenir la réponse. Cela peut être réalisé à l'aide de n'importe quel outil adapté à la gestion des requêtes HTTP.
+
+- Requête à envoyer :
+
+[source,curl]
+----
+http://localhost:8000/Search/?q=<la-recherche>
+----
+
+- Résultat Attendu :
+
+[source,json]
+----
+[
+   
+]
+----
+
+- Exemple :
+
+[source, curl]
+----
+http://localhost:8000/Search/?q=24e124128c010091
+----
+
+- Résultat :
+
+[source,json]
+----
+[
+
+]
+----
+
 == FrontEnd
