@@ -30,7 +30,7 @@ git clone https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-
 
 === En production
 
-==== Construction du Docker Compose
+==== Lancement du Docker Compose
 Déplacez-vous dans le répertoire _deploiement-prod_ à l'aide de la commande.
 
 [source, bash] 
