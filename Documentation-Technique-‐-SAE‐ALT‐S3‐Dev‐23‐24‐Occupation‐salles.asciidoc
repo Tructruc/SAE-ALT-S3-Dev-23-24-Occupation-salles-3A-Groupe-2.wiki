@@ -38,13 +38,13 @@ Déplacez-vous dans le répertoire _deploiement-prod_ à l'aide de la commande.
 cd deploiement-prod
 ----
 
-Utilisez ensuite Docker Compose pour construire les conteneurs nécessaires en utilisant le fichier `docker-compose.yml`. 
+Utilisez ensuite Docker Compose pour lancer les conteneurs nécessaires en utilisant le fichier `docker-compose.yml`. 
 
 [source, bash] 
 ---- 
 docker compose up -d
 ----
-L'application est donc maintenant lancé et accessible.
+L'application est donc maintenant lancée et accessible.
 
 _Tant que vous n'apportez pas de modification à l'application et que vous êtes en production, il est inutile de reconstruire l'application avec --build._
 
