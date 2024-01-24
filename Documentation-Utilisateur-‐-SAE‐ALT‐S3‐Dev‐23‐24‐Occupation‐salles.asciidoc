@@ -10,7 +10,37 @@ Sur cette page du Wiki, vous retrouverez des tutoriel d'utilisation de l'ui de l
 ---
 
 == Prérequis
-Avant de commencer, assurez-vous que l'application est lancée. Pour plus de détails, consultez la link:https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/wiki/Documentation-Technique-%E2%80%90-SAE%E2%80%90ALT%E2%80%90S3%E2%80%90Dev%E2%80%9023%E2%80%9024%E2%80%90Occupation%E2%80%90salles[Documentation Technique].
+
+Avoir installé Docker sur votre ordinateur, et avoir un accés à internet ainsi qu'au broker MQTT `mqtt://chirpstack.iut-blagnac.fr:1883`.
+
+== Lancer l'application
+
+=== Clonage du repo GitHub
+Pour commencer, clonez le référentiel du projet depuis le dépôt Git en utilisant la commande suivante :
+
+[source, bash]
+----
+git clone https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2.git
+----
+
+=== En production
+
+==== Lancement du Docker Compose
+
+Déplacez-vous dans le répertoire _deploiement-prod_ à l'aide de la commande.
+
+[source, bash] 
+---- 
+cd deploiement-prod
+----
+
+Utilisez ensuite Docker Compose pour lancer l'application en utilisant le fichier `docker-compose.yml`. 
+
+[source, bash] 
+---- 
+docker compose up -d
+----
+L'application est donc maintenant lancée et accessible.
 
 == Utilisation de l'Application
 
@@ -39,9 +69,13 @@ image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Gro
 
 Les salles pour lesquelles des données sont collectées sont indiquées en couleur. Une salle grisée signifie soit l'absence de données, soit qu'aucun capteur n'est présent, ou que l'application est en cours de récupération des données (comptez environ 15 minutes). Utilisez la liste déroulante pour choisir le type de données affiché : Température, Humidité, CO2, ou Présence.
 
+---
+
 Le petit menu déroulant que vous trouverez au-dessus du plan et si dessous vous permettra de choisir quelles valeurs afficher.
 
 image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/8d08a7cf-dfed-47f7-a965-1fda357a1387["Menu déroulant"]
+
+---
 
 === Page des Salles
 
@@ -52,3 +86,24 @@ _Remarque : Actuellement, l'interface n'est pas terminée._
 Exemple d'affichage :
 
 image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/317d5b30-844e-49eb-ad3e-ed83d2d048b1["Affichage par salle", width=800]
+
+
+=== Barre de Recherche
+
+La barre de recherche, située en haut à droite de l'application, permet de rechercher des salles, des identifiants de dispositifs (Deveui) ou des noms de capteurs.
+
+image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/63660254/13cce3cc-7e53-4273-b53d-633ad2b58d58["Barre de recherche", width=800]
+
+---
+
+Voici un exemple de recherche :
+
+image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/63660254/80d9bed1-9464-44ec-908c-5c4bd7664cf4["Recherche et recommandations", width=800]
+
+La barre de recherche propose également des recommandations, classées par ordre pertinent, pour faciliter la recherche.
+
+---
+
+Lorsque vous sélectionnez un identifiant de dispositif (Deveui) ou un nom de salle, les détails du capteur associé s'affichent :
+
+image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/63660254/d98a396e-8c08-454f-bb14-fb036eab46a7["Résultat de recherche", width=800]
