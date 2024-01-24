@@ -440,15 +440,36 @@ Voici un exemple de salle :
 Dans cet exemple, la salle a pour id "amphi2".
 La balise "path" définit les coordonnées des points de la salle.
 
+== Exécuter les tests Django (Back)
+
+Pour exécuter les tests Django, il est nécessaire de lancer l'application en mode développement.
+
+Si vous utilisez Docker Desktop, connectez-vous directement au terminal du conteneur _django-backend_. Assurez-vous d'utiliser le terminal avec bash : _/bin/bash_
+
+Ou exécutez la commande suivante :
+[source, bash]
+----
+docker exec -it <id-du-conteneur-django-backend> /bin/bash
+----
+
+Ensuite, vous pouvez exécuter les tests en utilisant :
+[source, bash]
+----
+python manage.py test -v 2
+----
+
+L'argument _-v 2_ permet d'activer un niveau de verbosité plus élevé que celui par défaut, afin d'obtenir davantage d'informations.
+
+
+
 == Github Action
 
 Deux Github Actions ont été mises en place sur le projet.
 
 === DjangoCI
 
-Django CI permet de lancer les tests de l'application Django et de vérifier que tout fonctionne correctement sur l'API.
-(Test non terminé)
+Django CI permet de lancer les tests de l'application Django et de vérifier que tout fonctionne correctement sur l'API lorsque l'on push sur dev ou sur main.
 
 === DockerfileCI
 
-Dockerfile CI permet de pousser les images des Dockerfiles de production sur https://hub.docker.com/[DockerHub] pour faciliter le déploiement de l'application et éviter un build lorsque l'application est mise en production et non modifiée.
+Dockerfile CI permet de pousser les images des Dockerfiles de production sur https://hub.docker.com/[DockerHub] pour faciliter le déploiement de l'application et éviter un build lorsque l'application est mise en production et non modifiée lorsque l'on push sur dev ou sur main.
