@@ -421,6 +421,10 @@ Si la valeur est inférieure à la valeur critique, la couleur de la jauge passe
 
 Ce composant affiche un indicateur de batterie, il est basé sur un graphique _bar_ de la librairie _chart.js_. Il est paramétré pour que la valeur de la batterie soit affichée en vert si elle est supérieure à 20% et en rouge si elle est inférieure à 20%.
 
+=== Composant Détail du capteur `DetailCapteur.vue`
+
+Ce composant permet d'afficher l'id du capteur, le batiment, l'étage et l'information sur l'alimentation externe
+
 === Plans de l'IUT
 
 Les plans de l'iut ont été créés au format SVG, sur la base d'un fichier link:http://www.inkscape.org/[Inkscape].
