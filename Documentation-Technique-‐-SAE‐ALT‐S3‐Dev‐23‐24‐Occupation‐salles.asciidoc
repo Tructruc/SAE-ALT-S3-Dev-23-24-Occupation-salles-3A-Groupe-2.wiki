@@ -383,7 +383,11 @@ Ces composants sont les plans des batiments. Comme pour le plan général, ce so
 
 === Composant Étage `BatBRdc.vue`, `BatBetage1.vue`, `BatBetage2.vue`, `BatERdc.vue`, `BatEetage1.vue`, `BatEetage2.vue`, `BatABibAmphis.vue`
 
-Ces composants permettent d'afficher à l'écran l'étage voulu. On retrouve le plan de l'étage en svg. Ces composants interroge l'API afin de récupérer les données de chaque salle (utilisation de by-room). Le svg est généré dynamiquement afin d'appliquer la bonne couleur (gris si il n'y a pas de capteurs dans la salle). Par défaut, les couleurs des salles (de bleus a rouge) ayant un capteur correspond à la température actuelle dans la salle. Un sélècteur est présent afin de choisir la donnée à afficher (température, taux de co2, humidité, présence). Le composant est rechargé lorsque on choisi une nouvelle donnée. Sous le sélecteur, une échelle gérée par le composant `dataScale.vue` permet d'avoir la correspondance de la couleur de la salle. Cliquer sur une salle contenant un capteur affiche le composant `RoomDetail.vue`.
+Ces composants permettent d'afficher à l'écran l'étage voulu. On retrouve le plan de l'étage en svg. Ces composants interroge l'API afin de récupérer les données de chaque salle (utilisation de by-room). Le svg est généré dynamiquement afin d'appliquer la bonne couleur (gris si il n'y a pas de capteurs dans la salle). Par défaut, les couleurs des salles (de bleus a rouge) ayant un capteur correspond à la température actuelle dans la salle. Un composant `Selector.vue` est présent afin de choisir la donnée à afficher (température, taux de co2, humidité, présence). Le composant est rechargé lorsque on choisi une nouvelle donnée. Sous le sélecteur, une échelle gérée par le composant `dataScale.vue` permet d'avoir la correspondance de la couleur de la salle. Cliquer sur une salle contenant un capteur affiche le composant `RoomDetail.vue`.
+
+=== Composant Selecteur `Selector.vue`
+
+Ce composant permet de créer le selecteur de données à afficher (activité, température, humidité, co2). La valeur par défaut est l'activité.
 
 === Composant Graphique `dataScale.vue`
 
@@ -423,7 +427,11 @@ Ce composant affiche un indicateur de batterie, il est basé sur un graphique _b
 
 === Composant Détail du capteur `DetailCapteur.vue`
 
-Ce composant permet d'afficher l'id du capteur, le batiment, l'étage et l'information sur l'alimentation externe
+Ce composant permet d'afficher l'id du capteur, le batiment, l'étage et l'information sur l'alimentation externe.
+
+=== Composant Liste des salles `ListeSalles.vue`
+
+Ce composant permet d'afficher l'ensemble des salles de l'iut qui possèdent un capteur. Lorsque l'une d'elle est sélectionnée, le composant *RoomDetail.vue* est appelé pour afficher les détails de la salle.
 
 === Plans de l'IUT
 
