@@ -780,7 +780,7 @@ Après environ une seconde, les salles pour lesquelles des valeurs sont disponib
 
 image:https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/abf1b0a2-d73a-4758-9dff-d96403a068a0[]
 
-image:Illus_liste_salles_2](https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/6a1f5425-8631-426d-ad07-a2f0e7208738[]
+image:https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/6a1f5425-8631-426d-ad07-a2f0e7208738[]
 
 
 OK 26-01-2024 🥇 
