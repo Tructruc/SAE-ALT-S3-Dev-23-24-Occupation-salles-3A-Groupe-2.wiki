@@ -381,10 +381,17 @@ Le composant FullIut affiche le plan global de l'IUT. Tous les plans sont des sv
 
 Ces composants sont les plans des batiments. Comme pour le plan général, ce sont des svg. Il est possible de cliquer sur un étage du batiment pour afficher l'étage souhaité. Les évènements sont gérés comme ci dessus, et une fois un étage choisi, la ,taille du plan du batiment diminue aussi et se place à coté du plan de l'IUT.
 
-=== Composant Étage `BatBRdc.vue`, `BatBetage1.vue`, `BatBetage2.vue`
+=== Composant Étage `BatBRdc.vue`, `BatBetage1.vue`, `BatBetage2.vue`, `BatERdc.vue`, `BatEetage1.vue`, `BatEetage2.vue`, `BatABibAmphis.vue`
 
-Ces composants permettent d'afficher à l'écran l'étage voulu. On retrouve le plan de l'étage en svg. Ces composants interroge l'API afin de récupérer les données de chaque salle (utilisation de by-room). Le svg est généré dynamiquement afin d'appliquer la bonne couleur (gris si il n'y a pas de capteurs dans la salle). Par défaut, les couleurs des salles (de bleus a rouge) ayant un capteur correspond à la température actuelle dans la salle. Un sélècteur est présent afin de choisir la donnée à afficher (température, taux de co2, humidité, présence). Le composant est rechargé lorsque on choisi une nouvelle donnée.
+Ces composants permettent d'afficher à l'écran l'étage voulu. On retrouve le plan de l'étage en svg. Ces composants interroge l'API afin de récupérer les données de chaque salle (utilisation de by-room). Le svg est généré dynamiquement afin d'appliquer la bonne couleur (gris si il n'y a pas de capteurs dans la salle). Par défaut, les couleurs des salles (de bleus a rouge) ayant un capteur correspond à la température actuelle dans la salle. Un sélècteur est présent afin de choisir la donnée à afficher (température, taux de co2, humidité, présence). Le composant est rechargé lorsque on choisi une nouvelle donnée. Sous le sélecteur, une échelle gérée par le composant `dataScale.vue` permet d'avoir la correspondance de la couleur de la salle. Cliquer sur une salle contenant un capteur affiche le composant `RoomDetail.vue`.
 
+=== Composant Graphique `dataScale.vue`
+
+Ce composant permet d'afficher une échelle adaptée à la donnée représentée dans les salles. Ce composant a 4 _props_ (paramètres); *min* pour la valeur minimum prévue de l'édchelle, *max* pour la valeur maximum, *realMin* et *realMax* permettent de définir une plage étendue pour l'adaptation de l'échelle en cas de données qui sortent de la plage normale spécifiée ci dessus et enfin *unit* pour l'unité.
+
+=== Composant Détail des salles `RoomDetail`
+
+Ce composant est affiché lorsqu'une salle est sélectionnée sur un des composants Etage. Il prend en _props_ (paramètre) l'id de la salle permettant d'afficher les bonnes données. Il fait lui même appel a plusieurs composant: `Timeline.vue` pour l'affichage du graphique de l'historique, `Gauge.vue` pour l'affichage de la température, l'humidité et le co2, `DetailCapteur.vue` pour les détails du capteur (nom, batiment, étage...) et `battery.vue` pour les infos de la batterie.
 
 === Composant Graphique `TimeLine.vue`
 
