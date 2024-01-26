@@ -708,6 +708,7 @@ image:https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Grou
 
 OK 26-01-2024 🥇 
 
+---
 
 === Test de l'interactivité de la page d'accueil
 
@@ -722,7 +723,12 @@ Chaque bâtiment du plan est interactif, Si un élément est survolé de la sour
 
 - Résultat :
 
-image:https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/e2f09328-2105-4b8d-9f37-cafa87848a23
-/100798200/53c6762e-9731-4093-9348-6489319cd996[]
+image:https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/abf1b0a2-d73a-4758-9dff-d96403a068a0[]
+
+image:https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/a4fbd8f4-837a-4532-b84b-3b5ac87956bd[]
 
 OK 26-01-2024 🥇 
+
+---
+
+
