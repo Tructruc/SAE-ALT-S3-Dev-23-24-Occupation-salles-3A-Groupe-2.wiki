@@ -690,19 +690,22 @@ http://localhost:8000/Search/?q=24e124128c010091
 
 === Test de l'affichage de l'accueil
 
-- Protocole de test :
+- Protocole de test : 
+
 Les tests de l'interface sont effectuées à la main et au jugement du testeur.
 
-- Action à effectuer
+- Action à effectuer : 
+
 Lancer l'application, et accéder à l'URL de l'interface.
 
 - Retour Attendu :
+
 La page d'accueil s'affiche dans le navigateur. 
 Le bandeau de navigation s'affiche, contenant les onglets "accueil" et "salles" ainsi que la barre de recherche.
 Le plan de l'IUT entier s'affiche au milieu de la page. 
 Le temps de chargement devrait être instantané.
 
-- Résultat :
+- Résultat :  
 
 La page suivante charge instantanément.
 image:https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/53c6762e-9731-4093-9348-6489319cd996[]
@@ -713,13 +716,16 @@ OK 26-01-2024 🥇
 
 === Test de l'interactivité de la page d'accueil - survoler un bâtiement cliquable
 
-- Protocole de test :
+- Protocole de test : 
+
 Les tests de l'interface sont effectuées à la main et au jugement du testeur.
 
-- Action à effectuer
+- Action à effectuer : 
+
 Sur la page d'accueil, survoler chaque bâtiment avec la souris.
 
-- Retour Attendu :
+- Retour Attendu : 
+
 Chaque bâtiment du plan est interactif, Si un élément est survolé de la souris, il doit changer de couleur.
 
 - Résultat :
@@ -732,13 +738,16 @@ OK 26-01-2024 🥇
 
 === Test de l'interactivité de la page d'accueil - accéder à un bâtiment
 
-- Protocole de test :
+- Protocole de test : 
+
 Les tests de l'interface sont effectuées à la main et au jugement du testeur.
 
-- Action à effectuer
+- Action à effectuer : 
+
 Sur la page d'accueil, cliquer sur les bâtiments de la carte.
 
-- Retour Attendu :
+- Retour Attendu : 
+
 Les bâtiments interactifs devraient faire apparaître une nouvelle carte au milieu de l'écran lorsqu'ils sont cliqués. La carte devrait alors se déplacer en haut à gauche de l'écran. 
 Le changement devrait être instantané.
 
@@ -754,17 +763,20 @@ OK 26-01-2024 🥇
 
 === Test de l'affichage de la page Salles
 
-- Protocole de test :
+- Protocole de test : 
+
 Les tests de l'interface sont effectuées à la main et au jugement du testeur.
 
-- Action à effectuer
+- Action à effectuer : 
+
 Accéder à la page d'accueil, puis cliquer sur l'onglet "Salles" du bandeau de navigation en haut de la page.
 
-- Retour Attendu :
+- Retour Attendu : 
+
 La page change instantanément,
 Après environ une seconde, les salles pour lesquelles des valeurs sont disponibles s'affichent sur la page.
 
-- Résultat :
+- Résultat : 
 
 image:https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/abf1b0a2-d73a-4758-9dff-d96403a068a0[]
 
@@ -777,10 +789,12 @@ OK 26-01-2024 🥇
 
 === Test d'affichage des données d'une salle
 
-- Protocole de test :
+- Protocole de test : 
+
 Les tests de l'interface sont effectuées à la main et au jugement du testeur.
 
-- Action à effectuer
+- Action à effectuer : 
+
 Première méthode : 
 Depuis la page d'accueil, cliquer sur une partie interactive du plan, choisir éventuellement l'étage auquel accéder, enfin cliquer sur la salle voulue.
 
