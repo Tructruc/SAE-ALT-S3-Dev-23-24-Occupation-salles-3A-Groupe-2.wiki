@@ -740,12 +740,70 @@ Sur la page d'accueil, cliquer sur les bâtiments de la carte.
 
 - Retour Attendu :
 Les bâtiments interactifs devraient faire apparaître une nouvelle carte au milieu de l'écran lorsqu'ils sont cliqués. La carte devrait alors se déplacer en haut à gauche de l'écran. 
+Le changement devrait être instantané.
+
+- Résultat :
+
+image:https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/abf1b0a2-d73a-4758-9dff-d96403a068a0[]
+Le changement suivant s'effectue instantanément.
+image:https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/a4fbd8f4-837a-4532-b84b-3b5ac87956bd[]
+
+OK 26-01-2024 🥇 
+
+---
+
+=== Test de l'affichage de la page Salles
+
+- Protocole de test :
+Les tests de l'interface sont effectuées à la main et au jugement du testeur.
+
+- Action à effectuer
+Accéder à la page d'accueil, puis cliquer sur l'onglet "Salles" du bandeau de navigation en haut de la page.
+
+- Retour Attendu :
+La page change instantanément,
+Après environ une seconde, les salles pour lesquelles des valeurs sont disponibles s'affichent sur la page.
 
 - Résultat :
 
 image:https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/abf1b0a2-d73a-4758-9dff-d96403a068a0[]
 
-image:https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/a4fbd8f4-837a-4532-b84b-3b5ac87956bd[]
+image:Illus_liste_salles_2](https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/6a1f5425-8631-426d-ad07-a2f0e7208738[]
+
+
+OK 26-01-2024 🥇 
+
+---
+
+=== Test d'affichage des données d'une salle
+
+- Protocole de test :
+Les tests de l'interface sont effectuées à la main et au jugement du testeur.
+
+- Action à effectuer
+Première méthode : 
+Depuis la page d'accueil, cliquer sur une partie interactive du plan, choisir éventuellement l'étage auquel accéder, enfin cliquer sur la salle voulue.
+
+Deuxième Méthode :
+Depuis la page d'accueil, cliquer sur la page Salles, puis sur la salle qui comporte les données que l'on veut consulter. 
+
+- Retour Attendu :
+
+La page devrait descendre, laissant apparaître les données de la salle.
+
+- Résultat :
+
+Méthode 1 :
+
+image:https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/6be5bcf9-87d3-47bd-aea2-d621344dec9c[]
+
+image:https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/edd3ff35-bba1-49a7-b888-afed72f6ea2a[]
+
+Méthode 2 :
+
+image:https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/8955db5b-631f-433b-b7db-765e90b8024f[]
+
+image:https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/edd3ff35-bba1-49a7-b888-afed72f6ea2a[]
 
 OK 26-01-2024 🥇 
 
