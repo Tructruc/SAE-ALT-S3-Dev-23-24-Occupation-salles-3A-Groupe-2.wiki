@@ -44,7 +44,7 @@ L'application est donc maintenant lancée et accessible.
 
 == Utilisation de l'Application
 
-La page web de l'application est accessible via l'adresse `http://localhost:8080/`.
+La page web de l'application est accessible via l'adresse `http://localhost:80`.
 _Vérifiez que l'application est bien démarrée si l'accès échoue._
 
 === Page d'Accueil
