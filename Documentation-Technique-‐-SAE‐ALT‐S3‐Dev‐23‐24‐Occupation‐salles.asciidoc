@@ -109,7 +109,7 @@ $ ./deploiement-dev : ls
 **Front-End :**
 [source, bash] 
 ---- 
-http://localhost:8080
+http://localhost:80
 ---- 
 
 === En dev
@@ -278,9 +278,10 @@ Le conteneur Nginx/VueJS fonctionne à la fois comme serveur web et proxy invers
 
 **IP du conteneur :** `172.69.69.4`
 
-**NAT/Port Forwarding dans Docker :** `8080:80`
+**NAT/Port Forwarding dans Docker :** `80:80` & `443:443`
 
-Le port 8080 est mappé sur le port 80 du conteneur, permettant ainsi d'accéder à l'interface utilisateur via `localhost:8080`.
+Le port 80 est mappé sur le port 80 du conteneur, permettant ainsi d'accéder à l'interface utilisateur via `localhost:80`.
+Qui passera en https tout seul afin de protéger la connexion.
 
 **Volumes :**
 - Aucun volume spécifique n'est requis pour ce conteneur, car l'interface utilisateur est entièrement compilée et servie par Nginx.
