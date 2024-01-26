@@ -686,9 +686,9 @@ http://localhost:8000/Search/?q=24e124128c010091
 
 == FrontEnd
 
-=== Test de l'affichage de l'accueil
+**Les visuels utilisés dans les pages de tests suivantes peuvent différer de l'affichage réel utilisé en production**  
 
-**Les visuels utilisés dans les pages de tests suivantes peuvent différer de l'affichage réel**  
+=== Test de l'affichage de l'accueil
 
 - Protocole de test :
 Les tests de l'interface sont effectuées à la main et au jugement du testeur.
@@ -705,5 +705,24 @@ Le temps de chargement devrait être instantané.
 - Résultat :
 
 image:https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/53c6762e-9731-4093-9348-6489319cd996[]
+
+OK 26-01-2024 🥇 
+
+
+=== Test de l'interactivité de la page d'accueil
+
+- Protocole de test :
+Les tests de l'interface sont effectuées à la main et au jugement du testeur.
+
+- Action à effectuer
+Sur la page d'accueil, survoler chaque bâtiment avec la souris.
+
+- Retour Attendu :
+Chaque bâtiment du plan est interactif, Si un élément est survolé de la souris, il doit changer de couleur.
+
+- Résultat :
+
+image:https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/e2f09328-2105-4b8d-9f37-cafa87848a23
+/100798200/53c6762e-9731-4093-9348-6489319cd996[]
 
 OK 26-01-2024 🥇 
