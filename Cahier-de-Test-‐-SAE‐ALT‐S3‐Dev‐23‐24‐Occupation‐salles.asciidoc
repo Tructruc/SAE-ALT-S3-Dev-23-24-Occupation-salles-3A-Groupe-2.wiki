@@ -748,3 +748,5 @@ image:https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Grou
 image:https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/a4fbd8f4-837a-4532-b84b-3b5ac87956bd[]
 
 OK 26-01-2024 🥇 
+
+---
