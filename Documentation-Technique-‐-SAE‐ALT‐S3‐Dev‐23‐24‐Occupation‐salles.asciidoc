@@ -102,6 +102,21 @@ $ ./deploiement-dev : ls
 └── docker-compose.yml
 ----
 
+Vous pouvez aussi utiliser le serveur de dev de VueJS pour modifier le front en temps réel. Pour cela, déplacez-vous dans le répertoire _front-vue_ depuis la racine du projet à l'aide de la commande.
+
+[source, bash]
+----
+cd ./frontend/front-vue
+----
+
+puis lancez le serveur de dev avec les commandes suivantes :
+
+[source, bash]
+----
+npm install
+npm run dev
+----
+
 == Accéder à l'application
 
 === En dev et en prod
@@ -109,8 +124,21 @@ $ ./deploiement-dev : ls
 **Front-End :**
 [source, bash] 
 ---- 
-http://localhost:80
+https://localhost:80
 ---- 
+Il est accessible en https sur le port 80 avec un certificat auto-signé. Votre navigateur vous demandera de confirmer l'accès à l'application.
+__Si vous tenté d'accéder à l'application en http, vous serez redirigé vers l'https.__
+
+=== En Prod
+
+**Back-End API :**
+
+[source, bash] 
+---- 
+https://localhost:8000
+---- 
+
+__En production, l'application est entièrement sécurisée et accessible via HTTPS.__
 
 === En dev
 
@@ -128,7 +156,7 @@ http://localhost:8081
 
 == Architecture
 
-image::https://i.imgur.com/eXL32Ly.png["Schéma Architecture", link="https://www.docker.com/", width=1000]
+image::https://i.imgur.com/ag7w8DP.png["Schéma Architecture", link="https://www.docker.com/", width=1000]
 
 L'architecture repose sur trois conteneurs principaux, chacun avec son propre volume persistant, et un conteneur supplémentaire dédié au développement. De plus, elle s'appuie sur un réseau privé interne Docker, nommé `private-network`, qui permet la communication entre les conteneurs.
 
@@ -176,6 +204,7 @@ Le conteneur Django agit en tant que back-end pour l'application. Créé à part
 **NAT/Port Forwarding dans Docker :** `8000:8000`
 
 Le port 8000 est configuré pour le forwarding, car il correspond au port de l'API qui doit être accessible via `localhost:8000`.
+En http en dev et en https seulement en prod. Les navigateurs vous demanderons de confirmer l'accès à l'application en https.
 
 **Volumes :** 
 
@@ -278,9 +307,9 @@ Le conteneur Nginx/VueJS fonctionne à la fois comme serveur web et proxy invers
 
 **IP du conteneur :** `172.69.69.4`
 
-**NAT/Port Forwarding dans Docker :** `80:80` & `443:443`
+**NAT/Port Forwarding dans Docker :** `80:80` & `443:443` 
 
-Le port 80 est mappé sur le port 80 du conteneur, permettant ainsi d'accéder à l'interface utilisateur via `localhost:80`.
+Le port 80 est mappé sur le port 80 du conteneur, permettant ainsi d'accéder à l'interface utilisateur via `localhost:80` en https.
 Qui passera en https tout seul afin de protéger la connexion.
 
 **Volumes :**
@@ -336,10 +365,10 @@ DJANGO_PORT=8000 (Port de Django)
 TZ=Europe/Paris (Timezone utilisé das toute l'app)
 
 # Env variable for API url
-API_URL=http://localhost:8000 (URL de l'API)
+API_URL=http://localhost:8000 (URL de l'API en dev, en prod c'est https://localhost:8000)
 
 # Définition des paramètres de l'application Django à utiliser
-DJANGO_SETTINGS_MODULE=project.settings.pro_settings (Définition des settings qui sont utilisé par Django)
+DJANGO_SETTINGS_MODULE=project.settings.prod_settings (Définition des settings qui sont utilisé par Django)
 ----
 
 == Détails FrontEnd
@@ -358,6 +387,9 @@ npm install
 ==== Lancement du serveur de développement
 
 Pour lancer le serveur de développement, il faut executer la commande suivante dans le répertoire `front-vue`
+
+**Attention  ⚠️  !**
+Cette commande ne doit être utilisée que pour le développement, en production il sera impossible d'accéder à l'API de puis le serveur dev du front.
 
 [source, bash]
 ----
