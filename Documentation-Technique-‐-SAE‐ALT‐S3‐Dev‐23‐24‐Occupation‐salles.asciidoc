@@ -555,7 +555,8 @@ Pour convertir un fichier SVG, il faut exécuter la commande suivante :
 python svgPreprocessor.py <chemin-vers-le-fichier-svg>
 ----
 
-
+.Exemple d’affichage du script :
+image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/46050049/e0b436b8-6b4f-4a38-9393-15a893a67b26[]
 
 == Exécuter les tests Django (Back)
 
