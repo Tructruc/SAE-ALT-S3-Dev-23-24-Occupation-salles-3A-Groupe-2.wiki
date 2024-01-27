@@ -36,3 +36,8 @@ image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Gro
 
 == Retour d’expérience du Sprint 3
 
+
+== Retour d’expérience du Projet
+
+Nous avons bien réalisé nos objectifs et que nous répondons correctement aux US, mais que si nous avions eu plus de temps, nous aurions pu caractériser mieux les données reçues en trouvant des corrélations entre elles, par exemple ajouter des indicateurs pour les valeurs irrationnelles, inquiétante, des pannes… ou aussi pour l'occupation.
+Et donc pas s'en tenir qu'aux données reçues.
