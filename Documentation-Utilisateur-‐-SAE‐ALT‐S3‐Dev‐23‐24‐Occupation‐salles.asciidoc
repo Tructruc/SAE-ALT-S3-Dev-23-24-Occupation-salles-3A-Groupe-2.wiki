@@ -7,7 +7,7 @@ Date: 19-01-2024
 
 Sur cette page du Wiki, vous retrouverez des tutoriel d'utilisation de l'ui de l'application.
 
----
+'''
 
 == Prérequis
 
@@ -51,31 +51,35 @@ _Vérifiez que l'application est bien démarrée si l'accès échoue._
 
 La page d'accueil offre un plan interactif de l'IUT de Blagnac.
 
+.Page d'Accueil de l'application
 image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/4c70b93f-268f-46b8-94a7-65c1e1e6f9e5["Page d'Accueil", width=800]
 
 Interagissez avec le plan en cliquant sur les différents bâtiments pour les afficher de manière détaillée. Vous pourrez ensuite sélectionner un étage pour voir les salles associées.
 
 _Remarque : Actuellement, seuls les bâtiments B et E sont disponibles._
 
----
+'''
 
+.Bâtiment B
 image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/2b089029-24ec-455d-8cab-48cab81965d1["Bâtiment B", width=800]
 
 Choisissez un étage pour visualiser son plan.
 
----
+'''
 
+.Étage du bâtiment B
 image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/05fdf78d-b8ce-47e0-bb51-8857b281ea81["Étage du bâtiment B", width=800]
 
 Les salles pour lesquelles des données sont collectées sont indiquées en couleur. Une salle grisée signifie soit l'absence de données, soit qu'aucun capteur n'est présent, ou que l'application est en cours de récupération des données (comptez environ 15 minutes). Utilisez la liste déroulante pour choisir le type de données affiché : Température, Humidité, CO2, ou Présence.
 
----
+'''
 
 Le petit menu déroulant que vous trouverez au-dessus du plan et si dessous vous permettra de choisir quelles valeurs afficher.
 
+.Menu déroulant
 image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/8d08a7cf-dfed-47f7-a965-1fda357a1387["Menu déroulant"]
 
----
+'''
 
 === Page des Salles
 
@@ -85,6 +89,7 @@ _Remarque : Actuellement, l'interface n'est pas terminée._
 
 Exemple d'affichage :
 
+.Page des Salles
 image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/317d5b30-844e-49eb-ad3e-ed83d2d048b1["Affichage par salle", width=800]
 
 
@@ -92,18 +97,21 @@ image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Gro
 
 La barre de recherche, située en haut à droite de l'application, permet de rechercher des salles, des identifiants de dispositifs (Deveui) ou des noms de capteurs.
 
+.Barre de recherche
 image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/63660254/13cce3cc-7e53-4273-b53d-633ad2b58d58["Barre de recherche", width=800]
 
----
+'''
 
 Voici un exemple de recherche :
 
+.Exemple de recherche
 image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/63660254/80d9bed1-9464-44ec-908c-5c4bd7664cf4["Recherche et recommandations", width=800]
 
 La barre de recherche propose également des recommandations, classées par ordre pertinent, pour faciliter la recherche.
 
----
+'''
 
 Lorsque vous sélectionnez un identifiant de dispositif (Deveui) ou un nom de salle, les détails du capteur associé s'affichent :
 
+.Détails d’une salle
 image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/63660254/d98a396e-8c08-454f-bb14-fb036eab46a7["Résultat de recherche", width=800]

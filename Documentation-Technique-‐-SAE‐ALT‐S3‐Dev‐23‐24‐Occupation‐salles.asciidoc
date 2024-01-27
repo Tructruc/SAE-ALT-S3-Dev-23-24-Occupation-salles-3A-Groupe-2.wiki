@@ -10,6 +10,7 @@ Sur cette page vous retrouverez toute la documentation technique de l'applicatio
 
 == Cas d'utilisations
 
+.Diagramme de Cas d’Utilisations
 image::http://www.plantuml.com/plantuml/png/VL9BRXGn4DttAKgpoOPiE00AP12mY92YY7sDNJDZKLqshh84GXo0eyo6Iyp5i7jmCA5XrwxtUNRrkr73R6NcYMblO15oE1mDVCZaB4IP9dGMCxmMfN0G50FKuVGBFd-tuaD7BzyTsxmXRLQ2rHHUeOMPn3QDEI8TwAexcdUL_qxsCSyL-rHeqLpcuxWhxabJ5CKT4znX42D1SHVLW0tGD2Lq7_50y38b3WxRRU3hL9GSAi7cjceA6sNWgsFG6jC2mLz5vqgwq3qfA3AJBacFahUF_5K_11_QdS8kSB3p2T1P8MRwf-5su0-U7u8MvA2KuP0n7LkY0XbOUosMpzKGTZ7xnUqt-u74joNegXK96Cr98PzFnC2auAD8FMZpItMiLDNFWCiS96fxGqkzVV_yIT2sweZqeTdT4_4Vwn0y_x1CIu33nTj_qNsKfNv2hH8Gop8_d_OOcDkbmI_yP5HoNrFtsZxLJz-ceR_NrozMVrAlRIUiBNsji8s_kjQ_cpfGLnUptjAc-k_pRcfacVad[]
 
 ---
@@ -156,6 +157,7 @@ http://localhost:8081
 
 == Architecture
 
+.Schema d’Architecture de l’application
 image::https://i.imgur.com/ag7w8DP.png["Schéma Architecture", link="https://www.docker.com/", width=1000]
 
 L'architecture repose sur trois conteneurs principaux, chacun avec son propre volume persistant, et un conteneur supplémentaire dédié au développement. De plus, elle s'appuie sur un réseau privé interne Docker, nommé `private-network`, qui permet la communication entre les conteneurs.
@@ -179,7 +181,8 @@ Ce conteneur est dédié à TimescaleDB, une base de données optimisée pour le
 **Dockerfile :** Aucun Dockerfile n'est nécessaire pour la base de données, car nous utilisons l'image TimescaleDB standard.
 
 Voici le diagramme de classe de la BD crée par l'ORM de Django:
- 
+
+.Diagramme de classe de la BD
 image::https://www.plantuml.com/plantuml/png/RT5VQy8m403mztwAetlPO8BRYr14P8p2aC50t-LCJWrS4hbSkediky_LojfXtkwNXFjpywGecZqNXZ4bM598KU1KmFbOQYYx2fOgBknW11-Bgpj30JrTxrgM6Fq0DjcnFGS3t7ACKi5RKDgHNDwXAicHgI6keEQ8sZfzdJaW7-8dIOfP35Nm4YCJXkAxw4f-HKMOJk5-zGXtTJsPZCSFi7AUaa6czsY9OJRhMdAsJVtNYv8_aA1ceNxgVVREEZts3Oswvf-P-DmFjOcc7plcx5t0O6Z0OIieP6_P6eDTDowv3G_-78HIwbLvSq7rejlWxtYwNPPF9On6yGGbCgyjAfQNcLMmnrJCATZi-GS0[]
 
 Il est important de noter que la table `Data` est une hypertable, optimisée pour la gestion des séries temporelles de données. Cette optimisation est rendue possible grâce au module https://github.com/jamessewell/django-timescaledb[django-timescaledb].
