@@ -6,7 +6,7 @@
 * https://github.com/users/Tructruc/projects/3[Sprint 1]
 * https://github.com/users/Tructruc/projects/4[Sprint 2]
 
-== Retour d’expérience Sprint 1
+== Retour d’expérience du Sprint 1
 
 * Raphael s'est concentré sur les illustrations des bâtiments
 * Thomas a eu des problèmes dû à la responsivité de VueJS et plus généralement cela lui a pris du temps pour découvrir VueJS qu’il n’avait jamais utilisé
@@ -24,7 +24,7 @@ image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Gro
 
 image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/46050049/f68ba6ac-4aad-4c72-bb33-cf3325243a6f[]
 
-== Retour d’expérience de Sprint 2
+== Retour d’expérience du Sprint 2
 
 * Raphaël a dessiné la carte du Bâtiment A, de la bibliothèque et des amphithéâtres. Il a aussi commencé la page qui liste les salles.
 * Thomas a implémenté les cartes avec l’affichage du taux de CO2, d’humidité, la température et l’activité des salles. Ainsi que l’ouverture du détail de la salle au clic. Il a rencontré des difficultés pour recharger les composants lors du changement de sélection. Il a aussi eu besoin de refactorer le code de génération des cartes pour qu’il puisse utiliser les nouvelles fonctionnalités.
@@ -33,4 +33,6 @@ image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Gro
 ** Une nouvelle gestion des déconnexions de MQTT 
 ** La vérification de la pertinence des données.
 * Émilien s'est occupé de créer les composants de jauge et de batterie. Il a dû refaire le composant de graphique, car il ne correspondait pas au nouveau fonctionnement. Il a aussi fini la page de détail de la salle.
+
+== Retour d’expérience du Sprint 3
 
