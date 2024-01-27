@@ -468,12 +468,11 @@ Ce composant permet d'afficher l'ensemble des salles de l'iut qui possèdent un 
 
 === Plans de l'IUT
 
-Les plans de l'iut ont été créés au format SVG, sur la base d'un fichier link:http://www.inkscape.org/[Inkscape].
+Les plans de l'iut ont été créés au format SVG avec le logiciel link:http://www.inkscape.org/[Inkscape]. Lors de ce projet, les fichiers SVG ont été créés à partir de plans au format PNG, vectorisés grâce à la fonctionnalité dédiée de Inkscape.
 
-==== Editer un SVG manuellement
+==== Structure des SVG
 
-Un fichier SVG est un fichier XML, il est donc possible de l'éditer avec un éditeur de texte.
-Lors de ce projet, les fichiers SVG ont été créés à partir de plans au format PNG, vectorisés grâce à la fonctionnalité dédiée de Inkscape.
+Un fichier SVG est un fichier XML qui contient des balises définissant des éléments graphiques.
 
 La structure générale d'un fichier SVG est la suivante (avec certaines valeurs susceptibles de changer) :
 
@@ -489,8 +488,8 @@ La structure générale d'un fichier SVG est la suivante (avec certaines valeurs
 ----
 
 Dans le contexte de cette application, les éléments sont groupés par salle, et chaque salle a son propre id.
-Voici un exemple de salle :
 
+.Exemple de salle :
 [source, xml]
 ----
 <g id="amphi2" class="changeColor">
@@ -501,6 +500,62 @@ Voici un exemple de salle :
 
 Dans cet exemple, la salle a pour id "amphi2".
 La balise "path" définit les coordonnées des points de la salle.
+
+==== Structure des plans en VueJS
+
+Pour que les plans soient affichés correctement avec la possiblité de cliquer sur les salles, les plans sonc crée dynamiquement en VueJS grace a une boucle `v-for`
+
+.Code de la boucle :
+[source, html]
+----
+<svg width="100%" height="100%" viewBox="0 0 877.99769 300">
+    <g v-for="(room, roomId) in roomData" :key="roomId" :id="roomId" :class="{ changeColor: true }"
+        :style="{ fill: room.color }" @click="showRoomDetail(roomId)">
+        <title>{{ roomId }}</title>
+        <path v-for="(path, index) in room.path" :key="index" :id="'path' + roomId + '_' + index" :d="path" />
+    </g>
+</svg>
+----
+
+Pour cela, VueJS utilise une liste contenant des dictionnaires qui décrivent les salles.
+
+Les dictionnaires contiennent :
+
+* Le nom de la salle (roomId)
+* La couleur de la salle (room.color)
+* Les coordonnées des points de la salle (room.path)
+
+.Exemple de dictionnaire :
+[source, javascript]
+----
+B116b: {
+    color: "grey",
+    state: true,
+    path: [
+        "m 350.63895,226.62417 c 23.44274,-2.41503 47.20563,-4.08629 71.37798,-4.80636 l -1.5634,-52.80161 -8.47319,0.64784 -0.0987,-10.0496 -39.28404,3.46335 0.86486,9.53121 -30.13441,2.30399 z",
+        "m 411.98034,169.66404 0.51544,52.49465",
+        "m 373.46248,172.609 38.51786,-2.94496"
+    ],
+    data: {}
+}
+----
+
+==== Conversion des SVG en VueJS
+
+Pour convertir les fichiers SVG en VueJS, un script Python a été créé (`frontend/utils/svgPreprocessor.py`).
+
+Ce script prend en entrée un fichier SVG et affiche en sortie le code VueJS de la liste de dictionnaires correspondants.
+
+Les fichiers doivent être exporté depuis Inkscape au format **Plain SVG (.*svg)** qui permet d'avoir un fichier SVG avec une structure plus simple et qui ne contient pas de balises spécifiques à Inkscape.
+
+Pour convertir un fichier SVG, il faut exécuter la commande suivante :
+
+[source, bash]
+----
+python svgPreprocessor.py <chemin-vers-le-fichier-svg>
+----
+
+
 
 == Exécuter les tests Django (Back)
 
