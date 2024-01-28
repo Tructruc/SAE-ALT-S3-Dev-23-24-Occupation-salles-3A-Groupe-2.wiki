@@ -53,7 +53,12 @@ image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Gro
 
 * Émilien :
 ** A pris en charge et résolu les problèmes CSS rencontrés par Thomas.
-** Suite
+** Corrigé le CSS de toute l’application
+** Révision des SVG pour réduire les espaces
+** Création d’un script de conversion pour les SVG
+** Ajout de la sélection du temps sur le graphique
+** Travail sur la recherche
+** Pas problèmes particuliers en dehors des problèmes habituels du CSS
 
 * Raphaël : 
 ** A terminé les dessins.
