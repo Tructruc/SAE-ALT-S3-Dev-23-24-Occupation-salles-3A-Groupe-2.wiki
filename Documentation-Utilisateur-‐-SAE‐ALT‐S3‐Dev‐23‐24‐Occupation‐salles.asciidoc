@@ -29,6 +29,34 @@ Pour commencer, clonez le référentiel du projet depuis le dépôt Git en utili
 git clone https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2.git
 ----
 
+=== Ajout d’un fichier de base de données pré-rempli (optionnel)
+
+Si vous possédez un fichier `.zip` contenant une base de données déjà remplie, vous pouvez l’utiliser pour initialiser l’application avec des données préexistantes.
+
+Pour ce faire, décompressez le fichier dans le répertoire `deploiement-prod`. Un dossier `database` y sera créé, contenant la structure suivante :
+
+[source]
+----
+database
+├── base
+├── global
+├── pg_commit_ts
+├── pg_dynshmem
+├── pg_logical
+├── pg_multixact
+├── pg_notify
+├── pg_replslot
+├── pg_serial
+├── pg_snapshots
+├── pg_stat
+├── pg_stat_tmp
+├── pg_subtrans
+├── pg_tblspc
+├── pg_twophase
+├── pg_wal
+└── pg_xact
+----
+
 === En production
 
 ==== Lancement du Docker Compose
