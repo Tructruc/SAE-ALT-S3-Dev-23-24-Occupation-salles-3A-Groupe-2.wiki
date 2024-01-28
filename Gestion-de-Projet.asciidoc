@@ -11,6 +11,7 @@ Sur cette page vous retrouverez toute la gestion de projet de notre projet de SA
 
 * https://github.com/users/Tructruc/projects/3[Sprint 1]
 * https://github.com/users/Tructruc/projects/4[Sprint 2]
+* https://github.com/users/Tructruc/projects/5[Sprint 3]
 
 == Retour d’expérience du Sprint 1
 
@@ -53,11 +54,13 @@ image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Gro
 ** Aucune difficulté majeure rencontrée.
 
 * Thomas :
+** Documentation approfondie.
 ** Ajout du bâtiment E.
+** Ajout des SVG à l'interface
 ** Difficultés avec le CSS, finalement résolues par Émilien.
-** Aucune autre contribution majeure pour le moment.
 
 * Émilien :
+** Documentation approfondie.
 ** A pris en charge et résolu les problèmes CSS rencontrés par Thomas.
 ** Corrigé le CSS de toute l’application
 ** Révision des SVG pour réduire les espaces
@@ -67,7 +70,8 @@ image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Gro
 ** Pas problèmes particuliers en dehors des problèmes habituels du CSS
 
 * Raphaël : 
-** A terminé les dessins.
+** Documentation approfondie.
+** A terminé les SVG.
 
 
 == Retour d’expérience du Projet
