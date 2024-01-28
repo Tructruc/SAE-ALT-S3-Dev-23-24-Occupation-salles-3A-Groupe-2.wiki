@@ -1,6 +1,12 @@
 :toc:
 :toc-title: Sommaire
 
+Date: 28-01-2024
+
+Sur cette page vous retrouverez toute la gestion de projet de notre projet de SAE.
+
+---
+
 == Backlogs de sprint
 
 * https://github.com/users/Tructruc/projects/3[Sprint 1]
