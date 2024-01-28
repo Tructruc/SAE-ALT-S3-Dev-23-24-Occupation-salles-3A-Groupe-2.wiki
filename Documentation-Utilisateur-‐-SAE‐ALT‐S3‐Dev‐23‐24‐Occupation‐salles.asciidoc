@@ -52,23 +52,23 @@ _Vérifiez que l'application est bien démarrée si l'accès échoue._
 La page d'accueil offre un plan interactif de l'IUT de Blagnac.
 
 .Page d'Accueil de l'application
-image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/4c70b93f-268f-46b8-94a7-65c1e1e6f9e5["Page d'Accueil", width=800]
+image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/bb6f385a-e084-4b1b-a5a6-d132f2d640fc["Page d'Accueil", width=800]
 
 Interagissez avec le plan en cliquant sur les différents bâtiments pour les afficher de manière détaillée. Vous pourrez ensuite sélectionner un étage pour voir les salles associées.
 
-_Remarque : Actuellement, seuls les bâtiments B et E sont disponibles._
+_Remarque : Le bâtiment A, les amphis et la bibliothèque sont groupés. Le bâtiment C et la maison intelligente ne sont pas interactifs._
 
 '''
 
 .Bâtiment B
-image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/2b089029-24ec-455d-8cab-48cab81965d1["Bâtiment B", width=800]
+image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/d83a4964-1325-42fe-a204-c31186d6e577["Bâtiment B", width=800]
 
 Choisissez un étage pour visualiser son plan.
 
 '''
 
 .Étage du bâtiment B
-image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/05fdf78d-b8ce-47e0-bb51-8857b281ea81["Étage du bâtiment B", width=800]
+image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/aabd5c5b-fdfd-4089-bdbf-06bcee7860e4["Étage du bâtiment B", width=800]
 
 Les salles pour lesquelles des données sont collectées sont indiquées en couleur. Une salle grisée signifie soit l'absence de données, soit qu'aucun capteur n'est présent, ou que l'application est en cours de récupération des données (comptez environ 15 minutes). Utilisez la liste déroulante pour choisir le type de données affiché : Température, Humidité, CO2, ou Présence.
 
