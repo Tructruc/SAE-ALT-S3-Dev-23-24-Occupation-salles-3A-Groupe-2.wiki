@@ -3,7 +3,7 @@
 :toc-title: Table des matières
 :sectnums:
 
-Date: 19-01-2024
+Date: 28-01-2024
 
 Sur cette page de Wiki, vous retrouverez tous les test du projet.
 Des test Django ont été mis en place et sont executable en mode dev https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/wiki/Documentation-Technique-%E2%80%90-SAE%E2%80%90ALT%E2%80%90S3%E2%80%90Dev%E2%80%9023%E2%80%9024%E2%80%90Occupation%E2%80%90salles#ex%C3%A9cuter-les-tests-django-back[(voir doc tech)].
@@ -85,7 +85,7 @@ http://localhost:8000/Data
 ]
 ----
 
-OK 19-01-2024 🥇 
+OK 28-01-2024 🥇 
 
 === Test de récupération des données trié par date (from=x&to=x)
 
@@ -294,7 +294,7 @@ http://localhost:8000/Sensor
 ]
 ----
 
-OK 19-01-2024 🥇 
+OK 28-01-2024 🥇 
 
 === Test de récupération d'un capteur en particulier.
 
@@ -358,7 +358,7 @@ http://localhost:8000/Sensor/24e124128c017317
 ]        
 ----
 
-OK 19-01-2024 🥇 
+OK 28-01-2024 🥇 
 
 === Test de récupération en profondeur (depth=x)
 
@@ -487,7 +487,7 @@ http://localhost:8000/Sensor
 
 On observe donc que cela fonctionne.
 
-OK 19-01-2024 🥇 
+OK 28-01-2024 🥇 
 
 === Test de récupération des salles
 
@@ -555,7 +555,7 @@ http://localhost:8000/ByRoom
 
 On observe donc que cela fonctionne.
 
-OK 19-01-2024 🥇
+OK 28-01-2024 🥇
 
 === Test d'autocomplétion de recherche
 
@@ -610,7 +610,7 @@ http://localhost:8000/AutoCompletSearch/?q=B1
 ]
 ----
 
-OK 19-01-2024 🥇
+OK 28-01-2024 🥇
 
 === Test de recherche
 
@@ -710,7 +710,7 @@ Le temps de chargement devrait être instantané.
 La page suivante charge instantanément.
 image:https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/53c6762e-9731-4093-9348-6489319cd996[]
 
-OK 26-01-2024 🥇 
+OK 28-01-2024 🥇 
 
 ---
 
@@ -732,7 +732,7 @@ Chaque bâtiment du plan est interactif, Si un élément est survolé de la sour
 
 image:https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/abf1b0a2-d73a-4758-9dff-d96403a068a0[]
 
-OK 26-01-2024 🥇 
+OK 28-01-2024 🥇 
 
 ---
 
@@ -757,7 +757,7 @@ image:https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Grou
 Le changement suivant s'effectue instantanément.
 image:https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/a4fbd8f4-837a-4532-b84b-3b5ac87956bd[]
 
-OK 26-01-2024 🥇 
+OK 28-01-2024 🥇 
 
 ---
 
@@ -783,7 +783,7 @@ image:https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Grou
 image:https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/6a1f5425-8631-426d-ad07-a2f0e7208738[]
 
 
-OK 26-01-2024 🥇 
+OK 28-01-2024 🥇 
 
 ---
 
@@ -819,6 +819,6 @@ image:https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Grou
 
 image:https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/100798200/edd3ff35-bba1-49a7-b888-afed72f6ea2a[]
 
-OK 26-01-2024 🥇 
+OK 28-01-2024 🥇 
 
 ---
