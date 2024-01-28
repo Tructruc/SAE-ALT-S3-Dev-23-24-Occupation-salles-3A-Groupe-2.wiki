@@ -36,8 +36,29 @@ image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Gro
 
 == Retour d’expérience du Sprint 3
 
+* Enzo :
+** Documentation approfondie.
+** Tests Django avec CI de GitHub.
+** Nettoyage et amélioration du front-end avec ajout de CSS.
+** Implémentation de HTTPS.
+** Correction de la table data (transformation en hypertable).
+** Ajout de la fonctionnalité de recherche.
+** Amélioration de la gestion IP du front-end.
+** Aucune difficulté majeure rencontrée.
+
+* Thomas :
+** Ajout du bâtiment E.
+** Difficultés avec le CSS, finalement résolues par Émilien.
+** Aucune autre contribution majeure pour le moment.
+
+* Émilien :
+** A pris en charge et résolu les problèmes CSS rencontrés par Thomas.
+** Suite
+
+* Raphaël : 
+** A terminé les dessins.
+
 
 == Retour d’expérience du Projet
 
-Nous avons bien réalisé nos objectifs et que nous répondons correctement aux US, mais que si nous avions eu plus de temps, nous aurions pu caractériser mieux les données reçues en trouvant des corrélations entre elles, par exemple ajouter des indicateurs pour les valeurs irrationnelles, inquiétante, des pannes… ou aussi pour l'occupation.
-Et donc pas s'en tenir qu'aux données reçues.
+En conclusion, nous avons réussi à atteindre les objectifs fixés et à répondre efficacement aux user stories. Toutefois, avec davantage de temps, notre projet aurait pu bénéficier d'une analyse de données plus poussée. Cette analyse aurait permis de déceler des corrélations importantes entre les différents ensembles de données. Nous aurions, par exemple, introduit des indicateurs spécifiques pour identifier les valeurs irrationnelles, les signaux d'alerte comme les pannes, et pour évaluer des facteurs tels que le taux d'occupation. Cette approche aurait enrichi notre compréhension au-delà de la simple réception des données, en offrant une interprétation plus riche et plus utile dans le contexte des user stories que nous nous efforcions de satisfaire.
