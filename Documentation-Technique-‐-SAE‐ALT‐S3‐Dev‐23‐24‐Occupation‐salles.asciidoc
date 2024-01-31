@@ -158,8 +158,6 @@ https://localhost:80
 Il est accessible en https sur le port 80 avec un certificat auto-signé. Votre navigateur vous demandera de confirmer l'accès à l'application.
 __Si vous tenté d'accéder à l'application en http, vous serez redirigé vers l'https.__
 
-=== En Prod
-
 **Back-End API :**
 
 [source, bash] 
@@ -167,15 +165,7 @@ __Si vous tenté d'accéder à l'application en http, vous serez redirigé vers 
 https://localhost:8000
 ---- 
 
-__En production, l'application est entièrement sécurisée et accessible via HTTPS.__
-
 === En dev
-
-**Back-End API :**
-[source, bash] 
----- 
-http://localhost:8000
----- 
 
 **Back-End Adminer :**
 [source, bash] 
@@ -329,6 +319,27 @@ class Data(TimescaleModel):
    - Endpoint : `GET /AutoCompletSearch/?q=<la-recherche>`
    - Fonction : Cette fonctionnalité permet de renvoyer les identifiants de dispositifs (Deveui), les noms de salles ou de capteurs qui semblent correspondre au début de la recherche saisie.
 
+Les endpoints suivants utilisent le SSE (Server Sent Event), un protocole permettant d'établir une connexion unidirectionnelle entre le serveur et le client, dans le sens du serveur vers le client. Ces endpoints permettent de récupérer en temps réel des mises à jour de la base de données afin de mettre à jour ce qui est affiché par le client VueJS.
+
+10. **Récupérer un nouveau capteur**
+   - Endpoint : `GET /Events/Sensor/`
+   - Fonction : Cet endpoint permet de récupérer en temps réel les nouveaux capteurs créés.
+
+11. **Récupérer toutes les nouvelles donnés**
+   - Endpoint : `GET /Events/Data/`
+   - Fonction : Cet endpoint permet de récupérer en temps réel toute les nouvelles données reçus depuis le broker MQTT.
+
+12. **Récupérer toutes les nouvelles donnés d'une salle en particuilier**
+   - Endpoint : `GET /Events/Data/<room>/`
+   - Fonction : Cet endpoint permet de récupérer en temps réel toute les nouvelles données d'une salle reçus depuis le broker MQTT.
+
+13. **Récupérer toutes les nouvelles donnés d'un batiment en particuilier**
+   - Endpoint : `GET /Events/Data/<building>/`
+   - Fonction : Cet endpoint permet de récupérer en temps réel toute les nouvelles données d'un batiment reçus depuis le broker MQTT.
+
+13. **Récupérer toutes les nouvelles donnés d'un étage d'un batiment en particuilier**
+   - Endpoint : `GET /Events/Data/<building>/<floor>/`
+   - Fonction : Cet endpoint permet de récupérer en temps réel toute les nouvelles données d'un étage d'un batiment reçus depuis le broker MQTT.
 
 Ces endpoints fournissent une interface robuste pour interagir avec l'API, permettant une récupération efficace et précise des données des capteurs.
 
