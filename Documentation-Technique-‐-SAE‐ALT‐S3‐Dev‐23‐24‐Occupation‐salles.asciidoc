@@ -600,7 +600,7 @@ python svgPreprocessor.py <chemin-vers-le-fichier-svg>
 .Exemple d’affichage du script :
 image::https://github.com/Tructruc/SAE-ALT-S3-Dev-23-24-Occupation-salles-3A-Groupe-2/assets/46050049/e0b436b8-6b4f-4a38-9393-15a893a67b26[]
 
-=== Mise à jour en Direct
+=== Mise à jour en temps réel
 
 La mise à jour en temps réel utilise le SSE (Server Sent Event), un protocole permettant d’établir une connexion unidirectionnelle entre le serveur et le client, dans le sens du serveur vers le client.
 Chaque page de l'application est donc capable de se mettre à jour en temps réel pour afficher de nouvelles données ou de nouveaux capteurs.
