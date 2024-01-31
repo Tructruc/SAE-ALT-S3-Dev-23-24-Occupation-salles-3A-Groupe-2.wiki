@@ -57,9 +57,7 @@ database
 └── pg_xact
 ----
 
-=== En production
-
-==== Lancement du Docker Compose
+==== Lancement du Docker Compose pour accéder à l'app
 
 Déplacez-vous dans le répertoire _deploiement-prod_ à l'aide de la commande.
 
@@ -78,8 +76,10 @@ L'application est donc maintenant lancée et accessible.
 
 == Utilisation de l'Application
 
-La page web de l'application est accessible via l'adresse `http://localhost:80`.
+La page web de l'application est accessible via l'adresse `https://localhost:80`.
 _Vérifiez que l'application est bien démarrée si l'accès échoue._
+
+À noter que toutes les pages contenant des données sont capables de se mettre à jour en temps réel.
 
 === Page d'Accueil
 
