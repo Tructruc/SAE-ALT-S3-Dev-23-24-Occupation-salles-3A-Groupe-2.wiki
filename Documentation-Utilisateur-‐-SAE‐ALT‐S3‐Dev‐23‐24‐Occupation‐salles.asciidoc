@@ -57,6 +57,8 @@ database
 └── pg_xact
 ----
 
+__À noter que si vous ne l'utilisez pas, il faudra une vingtaine de minutes pour que toutes les données de base soit récupéré depuis le Borker MQTT.__
+
 ==== Lancement du Docker Compose pour accéder à l'app
 
 Déplacez-vous dans le répertoire _deploiement-prod_ à l'aide de la commande.
